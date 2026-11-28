@@ -17,13 +17,13 @@
 
   /* Shown instantly while the live list loads (and if it can't load). */
   var SNAPSHOT = [
-    { id: 'event_317321741@meetup.com', type: 'matcha', start: '2026-11-28T05:30:00.000Z', end: '2026-11-28T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317321741/', capacity: 15, spotsLeft: null, full: false },
+    { id: 'event_317321741@meetup.com', type: 'matcha', start: '2026-11-28T05:30:00.000Z', end: '2026-11-28T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317321741/', capacity: 18, spotsLeft: null, full: false },
     { id: 'event_317250367@meetup.com', type: 'language', start: '2026-11-29T02:00:00.000Z', end: '2026-11-29T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317250367/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317355217@meetup.com', type: 'boardgame', start: '2026-11-29T05:30:00.000Z', end: '2026-11-29T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317355217/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317428486@meetup.com', type: 'language', start: '2026-12-06T02:00:00.000Z', end: '2026-12-06T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317428486/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317428491@meetup.com', type: 'boardgame', start: '2026-12-06T05:30:00.000Z', end: '2026-12-06T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317428491/', capacity: 25, spotsLeft: null, full: false },
-    { id: 'event_317440006@meetup.com', type: 'sake', start: '2026-12-20T09:00:00.000Z', end: '2026-12-20T11:30:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317440006/', capacity: 15, spotsLeft: null, full: false },
-    { id: 'event_317616643@meetup.com', type: 'matcha', start: '2026-12-26T05:30:00.000Z', end: '2026-12-26T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317616643/', capacity: 15, spotsLeft: null, full: false }
+    { id: 'event_317440006@meetup.com', type: 'sake', start: '2026-12-20T09:00:00.000Z', end: '2026-12-20T11:30:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317440006/', capacity: 18, spotsLeft: null, full: false },
+    { id: 'event_317616643@meetup.com', type: 'matcha', start: '2026-12-26T05:30:00.000Z', end: '2026-12-26T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317616643/', capacity: 18, spotsLeft: null, full: false }
   ];
 
   var TYPES = {
