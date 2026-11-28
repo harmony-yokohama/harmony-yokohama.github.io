@@ -312,7 +312,7 @@
             if (small) small.textContent = lang === 'ja' ? '（' + dow(e) + '）' : '(' + dow(e) + ')';
           }
           if (tEl) tEl.textContent = tEl.__orig.html.replace(/^\d\d:\d\d–\d\d:\d\d/, timeRange(e)).replace(/<[^>]+>/g, '');
-          if (tEl && lang === 'en') tEl.textContent = tEl.textContent.replace(/Cafe Harmony（横浜・鶴見）/, 'Cafe Harmony, Tsurumi').replace(/鶴見/, 'Tsurumi').replace(/山手/, 'Yamate').replace(/神奈川近代文学館 和室（山手）/, 'Japanese-style room, Yamate');
+          if (tEl && lang === 'en') tEl.textContent = tEl.textContent.replace(/神奈川近代文学館\s*和室（[^）]*）/, 'Japanese-style room, Yamate').replace(/Cafe Harmony（横浜・鶴見）/, 'Cafe Harmony, Tsurumi').replace(/鶴見/, 'Tsurumi').replace(/山手/, 'Yamate').replace(/神奈川近代文学館 和室（山手）/, 'Japanese-style room, Yamate');
           var full = isFull(e);
           slot.style.opacity = full ? '.55' : '';
           slot.style.pointerEvents = full ? 'none' : '';
