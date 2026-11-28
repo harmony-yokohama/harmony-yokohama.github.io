@@ -171,7 +171,11 @@
         ORIG.set(node, src);
       }
       var k = src.replace(/\s+/g, ' ').trim();
-      var out = lang === SRC_LANG ? src : src.replace(k, I18N[k]);
+      var out = src;
+      if (lang !== SRC_LANG) {
+        if (src.indexOf(k) >= 0) out = src.replace(k, function () { return I18N[k]; });
+        else { var ws = src.match(/^(\s*)[\s\S]*?(\s*)$/); out = ws[1] + I18N[k] + ws[2]; } // no-break spaces in the source
+      }
       if (node.nodeValue !== out) node.nodeValue = out;
     });
   }
