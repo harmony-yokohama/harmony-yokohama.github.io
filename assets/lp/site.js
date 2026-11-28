@@ -22,7 +22,8 @@
     { id: 'event_317355217@meetup.com', type: 'boardgame', start: '2026-11-29T05:30:00.000Z', end: '2026-11-29T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317355217/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317428486@meetup.com', type: 'language', start: '2026-12-06T02:00:00.000Z', end: '2026-12-06T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317428486/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317428491@meetup.com', type: 'boardgame', start: '2026-12-06T05:30:00.000Z', end: '2026-12-06T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317428491/', capacity: 25, spotsLeft: null, full: false },
-    { id: 'event_317440006@meetup.com', type: 'sake', start: '2026-12-20T09:00:00.000Z', end: '2026-12-20T11:30:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317440006/', capacity: 15, spotsLeft: null, full: false }
+    { id: 'event_317440006@meetup.com', type: 'sake', start: '2026-12-20T09:00:00.000Z', end: '2026-12-20T11:30:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317440006/', capacity: 15, spotsLeft: null, full: false },
+    { id: 'event_317616643@meetup.com', type: 'matcha', start: '2026-12-26T05:30:00.000Z', end: '2026-12-26T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317616643/', capacity: 15, spotsLeft: null, full: false }
   ];
 
   var TYPES = {
@@ -38,7 +39,7 @@
       priceJa: '4,000円（日本酒テイスティング込み）', priceEn: '¥4,000 · sake tasting included',
       photos: [['assets/lp/sk-community.jpg', '50% 45%']], alt: 'Group photo from the sake night' },
     matcha: { page: 'matcha.html', ja: '抹茶・和菓子・書道', en: 'Matcha, Sweets & Calligraphy',
-      priceJa: '3,000円（材料込み）', priceEn: '¥3,000 · materials included',
+      priceJa: '4,000円（材料込み）', priceEn: '¥4,000 · materials included',
       photos: [['assets/lp/matcha-2493.jpg', '48% 50%']], alt: 'A bowl of freshly whisked matcha held over tatami' }
   };
 
@@ -453,7 +454,7 @@
         /* Meta Pixel: one Lead per successful sign-up (value = typical price per person, JPY) */
         try {
           if (window.fbq) {
-            var PRICE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 3000, matcha: 3000, run: 1000 };
+            var PRICE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000 };
             good.forEach(function (r) {
               var e = events.filter(function (x) { return x.id === r.id; })[0] || {};
               window.fbq('track', 'Lead', { content_name: e.title || r.id, content_category: e.type || '', value: PRICE[e.type] || 1000, currency: 'JPY' });
