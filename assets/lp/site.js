@@ -90,7 +90,7 @@
   }
   function md(e) { return fmt(e.start, { month: 'numeric', day: 'numeric' }, 'ja').replace(/月/, '/').replace(/日/, ''); }
   function dow(e) { return fmt(e.start, { weekday: 'short' }); }
-  function dateLabel(e) { return lang === 'ja' ? md(e) + '（' + dow(e) + '）' : fmt(e.start, { weekday: 'short', month: 'short', day: 'numeric' }); }
+  function dateLabel(e) { return lang === 'ja' ? md(e) + '（' + dow(e) + '）' : fmt(e.start, { weekday: 'short', month: 'short', day: 'numeric' }).replace(/ /g, '\u00a0'); }
   function hm(iso) { return fmt(iso, { hour: '2-digit', minute: '2-digit', hour12: false }, 'ja'); }
   function timeRange(e) { return hm(e.start) + (e.end ? '–' + hm(e.end) : ''); }
   function place(e) {
