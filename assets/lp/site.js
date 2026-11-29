@@ -22,6 +22,8 @@
     { id: 'event_317355217@meetup.com', type: 'boardgame', start: '2026-11-29T05:30:00.000Z', end: '2026-11-29T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317355217/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317428486@meetup.com', type: 'language', start: '2026-12-06T02:00:00.000Z', end: '2026-12-06T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317428486/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317428491@meetup.com', type: 'boardgame', start: '2026-12-06T05:30:00.000Z', end: '2026-12-06T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317428491/', capacity: 25, spotsLeft: null, full: false },
+    { id: 'event_317627745@meetup.com', type: 'language', start: '2026-12-20T02:00:00.000Z', end: '2026-12-20T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,500円（1ドリンク込み）', feeEn: '1,500 yen (including one drink)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317627745/', capacity: 25, spotsLeft: null, full: false },
+    { id: 'event_317627750@meetup.com', type: 'boardgame', start: '2026-12-20T05:30:00.000Z', end: '2026-12-20T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,500円（1ドリンク込み）', feeEn: '1,500 yen (including one drink)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317627750/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317440006@meetup.com', type: 'sake', start: '2026-12-20T09:00:00.000Z', end: '2026-12-20T11:30:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317440006/', capacity: 18, spotsLeft: null, full: false },
     { id: 'event_317616643@meetup.com', type: 'matcha', start: '2026-12-26T05:30:00.000Z', end: '2026-12-26T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317616643/', capacity: 18, spotsLeft: null, full: false }
   ];
@@ -238,7 +240,15 @@
       f('img').removeAttribute('loading');
     }
     var note = spotsNote(e);
-    var price = (lang === 'ja' ? t.priceJa : t.priceEn) + (note ? ' · ' + note : '');
+    var price = (lang === 'ja' ? t.priceJa : t.priceEn);
+    // An event priced differently from its usual type price shows its own fee (from the Events sheet).
+    var feeTotal = (e.feeJa || '').match(/[\d,]+(?=円)/g);
+    if (feeTotal) {
+      var sum = feeTotal.reduce(function (a, v) { return a + parseInt(v.replace(/,/g, ''), 10); }, 0);
+      var BASE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000 };
+      if (BASE[e.type] && sum && sum !== BASE[e.type]) price = lang === 'ja' ? e.feeJa : (e.feeEn || e.feeJa);
+    }
+    price += (note ? ' · ' + note : '');
     if (f('date')) f('date').textContent = dateLabel(e);
     if (f('time')) f('time').textContent = '🕒 ' + timeRange(e);
     if (f('place')) f('place').textContent = '📍 ' + place(e);
