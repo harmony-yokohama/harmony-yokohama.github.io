@@ -255,7 +255,7 @@
     var oldFee = !!t.oldPriceJa && isOldFee(e);
     var price = oldFee ? (lang === 'ja' ? t.oldPriceJa : t.oldPriceEn) : (lang === 'ja' ? t.priceJa : t.priceEn);
     // An event priced differently from its usual type price shows its own fee (from the Events sheet).
-    var feeTotal = (e.feeJa || '').match(/[\d,]+(?=円)/g);
+    var feeTotal = /ドリンク込み/.test(e.feeJa || '') ? null : (e.feeJa || '').match(/[\d,]+(?=円)/g); // ignore stale 'drink included' fees
     if (feeTotal) {
       var sum = feeTotal.reduce(function (a, v) { return a + parseInt(v.replace(/,/g, ''), 10); }, 0);
       var BASE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000 };
