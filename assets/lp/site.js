@@ -58,7 +58,7 @@
       event_not_found: 'このイベントは受付を終了しました。別の日程を選んでください。', network: '送信できませんでした。通信状況を確認して、もう一度お試しください。',
       sending: '送信中…', ok: 'お申し込みありがとうございます！確認メールをお送りしました。届かない場合は迷惑メールフォルダもご確認ください。',
       waitlist: '満席のため、キャンセル待ちで受け付けました。空きが出たらメールでご連絡します。',
-      duplicate: 'このイベントにはすでにお申し込み済みです。', event_full: 'このイベントは満席になりました。別の日程を選んでください。',
+      duplicate: 'このイベントにはすでにお申し込み済みです。', nationality_required: '国籍を選んでください。', group_full: 'この日程は、選んだ国籍の受付枠が埋まりました。別の日程を選んでください。', event_full: 'このイベントは満席になりました。別の日程を選んでください。',
       full: '満席', left: function (n) { return '残り' + n + '席'; }, soon: '近日公開', soonSub: '決まりしだいInstagramでお知らせします',
       igCta: 'Instagramで日程を受け取る', applyDay: 'この日に申し込む', noEvents: '現在、受付中のイベントはありません。最新情報はInstagramでお知らせします。',
       skOpen: 'NOW BOOKING', skFee: '参加費4,000円（日本酒テイスティング込み）',
@@ -72,7 +72,7 @@
       event_not_found: 'Sign-ups for this event have closed. Please choose another date.', network: "We couldn't send your form. Check your connection and try again.",
       sending: 'Sending…', ok: "You're signed up! We've sent a confirmation email. If you don't see it, check your spam folder.",
       waitlist: "The event is full, so you're on the waitlist. We'll email you if a spot opens.",
-      duplicate: "You've already signed up for this event.", event_full: 'This event is now full. Please choose another date.',
+      duplicate: "You've already signed up for this event.", nationality_required: 'Please choose your nationality.', group_full: 'Sign-ups for your group are full for this date. Please choose another date.', event_full: 'This event is now full. Please choose another date.',
       full: 'Full', left: function (n) { return n + (n === 1 ? ' spot left' : ' spots left'); }, soon: 'Coming soon', soonSub: "We'll announce the date on Instagram",
       igCta: 'Get the date on Instagram', applyDay: 'Sign up for this date', noEvents: 'No events are open right now. Follow us on Instagram for the next dates.',
       skOpen: 'NOW BOOKING', skFee: '¥4,000 (sake tasting included)',
@@ -109,9 +109,14 @@
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function isFull(e) { return !!(e.full || e.spotsLeft === 0); }
-  function spotsNote(e) {
-    if (isFull(e)) return MSG[lang].full;
-    if (e.spotsLeft != null && e.spotsLeft <= 8) return MSG[lang].left(e.spotsLeft);
+  /* LP sign-ups are capped separately for Japanese and non-Japanese guests (fullJa / fullOther from the API). */
+  function isFullFor(e, g) { return isFull(e) || (g === 'japanese' && !!e.fullJa) || (g === 'other' && !!e.fullOther); }
+  function groupOf(form) { var r = form.querySelector('input[name="nationality"]:checked'); return r ? r.value : ''; }
+  function spotsNote(e, g) {
+    if (isFullFor(e, g)) return MSG[lang].full;
+    var left = g === 'japanese' ? e.spotsLeftJa : g === 'other' ? e.spotsLeftOther : null;
+    if (left == null) left = e.spotsLeft;
+    if (left != null && left <= 8) return MSG[lang].left(left);
     return '';
   }
 
@@ -388,8 +393,9 @@
       var box = $('[data-date-options]', form), none = $('[data-no-dates]', form);
       var list = ofType(PAGE.type);
       var cur = form.__picked || (preselect ? [preselect] : null);
+      var grp = groupOf(form);
       box.innerHTML = list.map(function (e) {
-        var full = isFull(e), note = spotsNote(e);
+        var full = isFullFor(e, grp), note = spotsNote(e, grp);
         var small = lang === 'ja' ? '（' + dow(e) + '）' : ' ' + dow(e);
         return '<label class="hf-date"><input type="checkbox" name="eventId" value="' + esc(e.id) + '"' + (full ? ' disabled' : '') + '>' +
           '<span class="hf-date__in"><span class="hf-date__dot"></span><span><span class="hf-date__md">' + esc(md(e)) + '<small>' + esc(small) + '</small></span>' +
@@ -402,7 +408,13 @@
       if (cur) boxes.forEach(function (r) { if (cur.indexOf(r.value) >= 0) { r.checked = true; any = true; } });
       if (!any && !cur && boxes[0]) boxes[0].checked = true;
       var btn = $('button[type="submit"]', form);
-      if (btn) btn.disabled = !list.some(function (e) { return !isFull(e); });
+      if (btn) btn.disabled = !list.some(function (e) { return !isFullFor(e, grp); });
+      if (!form.__natBound) {
+        form.__natBound = true;
+        $$('input[name="nationality"]', form).forEach(function (r) {
+          r.addEventListener('change', function () { form.__picked = checkedIds(form); renderForms(); });
+        });
+      }
     });
   }
 
@@ -438,14 +450,16 @@
       firstTime: (form.querySelector('input[name="firstTime"]:checked') || {}).value || '',
       source: g('source').value, message: (g('message').value || '').trim(),
       over20: g('over20') ? g('over20').checked : false, consent: g('consent').checked,
-      website: g('website').value, lang: lang
+      website: g('website').value, lang: lang, nationality: groupOf(form)
     };
     var evs = ids.map(function (id) { return events.filter(function (x) { return x.id === id; })[0]; });
     var err = null;
     if (!ids.length) err = m.pick;
     else if (!base.name) err = m.name_required;
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(base.email)) err = m.email_invalid;
+    else if (!base.nationality) err = m.nationality_required;
     else if (evs.some(function (e) { return e && isFull(e); })) err = m.event_full;
+    else if (evs.some(function (e) { return e && isFullFor(e, base.nationality); })) err = m.group_full;
     else if (evs.some(function (e) { return e && e.type === 'sake'; }) && !base.over20) err = m.over20_required;
     else if (!base.consent) err = m.consent_required;
     if (err) { say(form, 'err', err); return; }
@@ -468,7 +482,7 @@
       var bad = results.filter(function (r) { return !r.out.ok; });
       if (results.length === 1) {
         var o = results[0].out;
-        if (!o.ok) { say(form, 'err', m[o.error] || m.network); if (o.error === 'event_full') loadEvents(); return; }
+        if (!o.ok) { say(form, 'err', m[o.error] || m.network); if (o.error === 'event_full' || o.error === 'group_full') loadEvents(); return; }
         say(form, 'ok', o.status === 'waitlist' ? m.waitlist : o.status === 'duplicate' ? m.duplicate : m.ok);
       } else {
         var lines = [];
@@ -478,7 +492,7 @@
         if (by('duplicate').length) lines.push(m.multiDup(by('duplicate')));
         bad.forEach(function (r) { lines.push(label(r.id) + '：' + (m[r.out.error] || m.network)); });
         say(form, bad.length && !good.length ? 'err' : 'ok', lines.join('\n'));
-        if (bad.some(function (r) { return r.out.error === 'event_full'; })) loadEvents();
+        if (bad.some(function (r) { return r.out.error === 'event_full' || r.out.error === 'group_full'; })) loadEvents();
       }
       if (good.length) {
         /* Meta Pixel: one Lead per successful sign-up (value = typical price per person, JPY) */
