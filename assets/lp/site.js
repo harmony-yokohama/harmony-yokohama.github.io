@@ -29,18 +29,18 @@
   ];
 
   var FEE_CHANGE = Date.parse('2026-12-19T15:00:00Z'); // 2026-12-20 00:00 JST
-  function isOldFee(e) { return false; } // 2026-12: language / board games are ¥1,000 + drink (from ¥300) for every date
+  function isOldFee(e) { return (e.type === 'language' || e.type === 'boardgame') && new Date(e.start).getTime() < FEE_CHANGE; } // through 12/6: ¥1,000 incl. one drink; from 12/20: ¥1,000 + drink (from ¥300)
   // Temporary notes (data-until="YYYY-MM-DD", JST) disappear on that day.
   Array.prototype.forEach.call(document.querySelectorAll('[data-until]'), function (el) {
     if (Date.now() >= Date.parse(el.getAttribute('data-until') + 'T00:00:00+09:00')) el.parentNode.removeChild(el);
   });
   var TYPES = {
     language: { page: 'language-exchange.html', ja: '言語交換', en: 'Language Exchange',
-      priceJa: '¥1,000＋ドリンク代（¥300〜）', priceEn: '¥1,000 + drink (from ¥300)',
+      priceJa: '¥1,000＋ドリンク代（¥300〜）', priceEn: '¥1,000 + drink (from ¥300)', oldPriceJa: 'ドリンク込み ¥1,000', oldPriceEn: '¥1,000 incl. one drink',
       photos: [['assets/lp/le-world-wait.jpg', '45% 50%'], ['assets/lp/266c9bb51b.jpg', '50% 45%'], ['assets/lp/39820e5d94.jpg', '50% 45%']],
       alt: 'Group photo from a HARMONY language exchange' },
     boardgame: { page: 'board-games.html', ja: 'ボードゲーム', en: 'Board Games',
-      priceJa: '1,000円＋ドリンク代（300円〜）', priceEn: '¥1,000 + drink (from ¥300)',
+      priceJa: '1,000円＋ドリンク代（300円〜）', priceEn: '¥1,000 + drink (from ¥300)', oldPriceJa: '1,000円（1ドリンク込み）', oldPriceEn: '¥1,000 · one drink included',
       photos: [['assets/lp/bg-group-1116.jpg', '50% 60%'], ['assets/lp/p1109-4.jpg', '50% 45%']],
       alt: 'Group photo from a HARMONY board game night' },
     sake: { page: 'sake.html', ja: '日本酒テイスティング', en: 'Sake Tasting',
@@ -251,11 +251,11 @@
       f('img').removeAttribute('loading');
     }
     var note = spotsNote(e);
-    // Language exchange and board games: ¥1,000 + drink (from ¥300).
+    // Language exchange and board games: ¥1,000 incl. one drink through 12/6, ¥1,000 + drink (from ¥300) from 12/20.
     var oldFee = !!t.oldPriceJa && isOldFee(e);
     var price = oldFee ? (lang === 'ja' ? t.oldPriceJa : t.oldPriceEn) : (lang === 'ja' ? t.priceJa : t.priceEn);
     // An event priced differently from its usual type price shows its own fee (from the Events sheet).
-    var feeTotal = /ドリンク込み/.test(e.feeJa || '') ? null : (e.feeJa || '').match(/[\d,]+(?=円)/g); // ignore stale 'drink included' fees
+    var feeTotal = (/ドリンク/.test(e.feeJa || '') && (e.type === 'language' || e.type === 'boardgame')) ? null : (e.feeJa || '').match(/[\d,]+(?=円)/g); // ignore stale 'drink included' fees
     if (feeTotal) {
       var sum = feeTotal.reduce(function (a, v) { return a + parseInt(v.replace(/,/g, ''), 10); }, 0);
       var BASE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000 };
@@ -399,7 +399,7 @@
         var small = lang === 'ja' ? '（' + dow(e) + '）' : ' ' + dow(e);
         return '<label class="hf-date"><input type="checkbox" name="eventId" value="' + esc(e.id) + '"' + (full ? ' disabled' : '') + '>' +
           '<span class="hf-date__in"><span class="hf-date__dot"></span><span><span class="hf-date__md">' + esc(md(e)) + '<small>' + esc(small) + '</small></span>' +
-          '<span class="hf-date__time">' + esc(timeRange(e) + (isOldFee(e) ? ' · ¥1,000' : '')) + '</span>' + (note ? '<span class="hf-date__left">' + esc(note) + '</span>' : '') + '</span></span></label>';
+          '<span class="hf-date__time">' + esc(timeRange(e) + (isOldFee(e) ? (lang === 'ja' ? ' · ¥1,000（ドリンク込み）' : ' · ¥1,000 incl. drink') : '')) + '</span>' + (note ? '<span class="hf-date__left">' + esc(note) + '</span>' : '') + '</span></span></label>';
       }).join('');
       box.hidden = !list.length;
       if (none) none.hidden = !!list.length;
