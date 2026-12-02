@@ -25,6 +25,7 @@
     { id: 'event_317627745@meetup.com', type: 'language', start: '2026-12-20T02:00:00.000Z', end: '2026-12-20T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,000円 ＋ お好きなドリンク（300円〜）', feeEn: '1,000 yen + a drink of your choice (from 300 yen)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317627745/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317627750@meetup.com', type: 'boardgame', start: '2026-12-20T05:30:00.000Z', end: '2026-12-20T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,000円 ＋ お好きなドリンク（300円〜）', feeEn: '1,000 yen + a drink of your choice (from 300 yen)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317627750/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317440006@meetup.com', type: 'sake', start: '2026-12-20T09:00:00.000Z', end: '2026-12-20T11:30:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317440006/', capacity: 18, spotsLeft: null, full: false },
+    { id: 'manual-yoga-1219', type: 'yoga', start: '2026-12-19T00:30:00.000Z', end: '2026-12-19T02:00:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: '', capacity: 12, spotsLeft: null, full: false },
     { id: 'event_317616643@meetup.com', type: 'matcha', start: '2026-12-26T05:30:00.000Z', end: '2026-12-26T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317616643/', capacity: 18, spotsLeft: null, full: false }
   ];
 
@@ -48,7 +49,10 @@
       photos: [['assets/lp/sk-community.jpg', '50% 45%']], alt: 'Group photo from the sake night' },
     matcha: { page: 'matcha.html', ja: '抹茶・和菓子・書道', en: 'Matcha, Sweets & Calligraphy',
       priceJa: '4,000円（材料込み）', priceEn: '¥4,000 · materials included',
-      photos: [['assets/lp/matcha-2493.jpg', '48% 50%']], alt: 'A bowl of freshly whisked matcha held over tatami' }
+      photos: [['assets/lp/matcha-2493.jpg', '48% 50%']], alt: 'A bowl of freshly whisked matcha held over tatami' },
+    yoga: { page: 'yoga.html', ja: '朝ヨガと抹茶の会', en: 'Morning Yoga & Matcha',
+      priceJa: '3,000円（抹茶付き）', priceEn: '¥3,000 · matcha included',
+      photos: [['assets/lp/mt-room.jpg', '50% 60%']], alt: 'The tatami room at the Kanagawa Museum of Modern Literature' }
   };
 
   var MSG = {
@@ -225,6 +229,7 @@
   }
 
   function detectLang() {
+    if (PAGE.jaOnly) return 'ja'; // Japanese-only pages (yoga)
     try { var s = localStorage.getItem('harmony-lang'); if (s === 'ja' || s === 'en') return s; } catch (e) {}
     return (navigator.language || 'ja').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
   }
@@ -498,7 +503,7 @@
         /* Meta Pixel: one Lead per successful sign-up (value = typical price per person, JPY) */
         try {
           if (window.fbq) {
-            var PRICE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000 };
+            var PRICE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000, yoga: 3000 };
             good.forEach(function (r) {
               var e = events.filter(function (x) { return x.id === r.id; })[0] || {};
               window.fbq('track', 'Lead', { content_name: e.title || r.id, content_category: e.type || '', value: PRICE[e.type] || 1000, currency: 'JPY' });
