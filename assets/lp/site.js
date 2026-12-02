@@ -25,7 +25,7 @@
     { id: 'event_317627745@meetup.com', type: 'language', start: '2026-12-20T02:00:00.000Z', end: '2026-12-20T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,000円 ＋ お好きなドリンク（300円〜）', feeEn: '1,000 yen + a drink of your choice (from 300 yen)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317627745/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317627750@meetup.com', type: 'boardgame', start: '2026-12-20T05:30:00.000Z', end: '2026-12-20T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,000円 ＋ お好きなドリンク（300円〜）', feeEn: '1,000 yen + a drink of your choice (from 300 yen)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317627750/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317440006@meetup.com', type: 'sake', start: '2026-12-20T09:00:00.000Z', end: '2026-12-20T11:30:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317440006/', capacity: 18, spotsLeft: null, full: false },
-    { id: 'manual-yoga-1219', type: 'yoga', start: '2026-12-19T00:30:00.000Z', end: '2026-12-19T02:00:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: '', capacity: 10, spotsLeft: null, full: false },
+    { id: 'manual-yoga-1219', type: 'yoga', start: '2026-12-19T00:30:00.000Z', end: '2026-12-19T02:00:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: '', capacity: 9, spotsLeft: null, full: false },
     { id: 'event_317616643@meetup.com', type: 'matcha', start: '2026-12-26T05:30:00.000Z', end: '2026-12-26T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317616643/', capacity: 18, spotsLeft: null, full: false }
   ];
 
