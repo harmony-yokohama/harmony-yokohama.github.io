@@ -126,7 +126,8 @@
 
   /* --------------------------------------------------------------- events */
   function fixType(e) {
-    if (/board\s*games?|ボードゲーム/i.test(e.title || '')) e.type = 'boardgame';
+    if (e.type === 'yoga' || /yoga|ヨガ/i.test(e.title || '')) e.type = 'yoga';
+    else if (/board\s*games?|ボードゲーム/i.test(e.title || '')) e.type = 'boardgame';
     else if (/matcha|抹茶/i.test(e.title || '')) e.type = 'matcha';
     else if (/sake|日本酒/i.test(e.title || '') && e.type === 'language') e.type = 'sake';
     return e;
