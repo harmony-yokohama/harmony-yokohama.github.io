@@ -530,7 +530,60 @@
   }
 
   /* -------------------------------------------------------------- misc UI */
-  function renderAll() { renderTop(); renderDates(); renderForms(); propagateFrom(); }
+
+  /* --------------------------------------------- sign-up bar (fixed at the bottom, PC and phone) */
+  var BAR_COLOR = { language: '#C8432A', boardgame: '#5B3A6E', sake: '#1E3A5F', matcha: '#5F7F45', yoga: '#9A5638', index: '#C8432A' };
+  function renderBar() {
+    var key = PAGE.slug === 'index' ? 'index' : PAGE.type;
+    var color = BAR_COLOR[key]; if (!color) return;
+    var bar = $('#apply-bar');
+    if (!bar) {
+      var css = document.createElement('style');
+      css.textContent = '.sticky-cta{display:none!important}' +
+        '#apply-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:' + color + ';color:#FFFFFF;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:' + (key === 'yoga' ? "'Zen Kaku Gothic New',sans-serif" : "'Noto Sans JP',sans-serif") + ';box-shadow:0 -6px 24px rgba(0,0,0,.12)}' +
+        '#apply-bar .ab-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:16px}' +
+        '#apply-bar .ab-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}' +
+        '#apply-bar .ab-name{font-family:' + (key === 'yoga' ? "'Shippori Mincho',serif;font-weight:500" : "'Manrope','Noto Sans JP',sans-serif;font-weight:800") + ';font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+        '#apply-bar .ab-next{font-size:13px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+        '#apply-bar .ab-btn{flex:none;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:' + (key === 'yoga' ? '2px' : '999px') + ';background:#FFFFFF;color:' + color + ';font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}' +
+        '#apply-bar .ab-btn:hover{opacity:.9}' +
+        '@media (min-width:1000px){#apply-bar{padding:14px 40px}#apply-bar .ab-name{font-size:17px}#apply-bar .ab-next{font-size:14px}#apply-bar .ab-btn{height:52px;padding:0 30px;font-size:16px}}';
+      document.head.appendChild(css);
+      bar = document.createElement('div');
+      bar.id = 'apply-bar';
+      bar.innerHTML = '<div class="ab-in"><span class="ab-txt"><span class="ab-name"></span><span class="ab-next"></span></span><a class="ab-btn" href="#"></a></div>';
+      document.body.appendChild(bar);
+      // where the button goes: the visible sign-up section (PC and phone layouts have their own)
+      $('.ab-btn', bar).addEventListener('click', function (ev) {
+        var ids = key === 'index' ? ['events-pc', 'events'] : ['form', 'join-pc', 'join'];
+        for (var i = 0; i < ids.length; i++) {
+          var t = document.getElementById(ids[i]);
+          if (t && t.offsetParent !== null) { ev.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); try { history.replaceState(null, '', '#' + ids[i]); } catch (e) {} return; }
+        }
+      });
+      var pad = function () { document.body.style.paddingBottom = bar.offsetHeight + 'px'; };
+      pad(); window.addEventListener('resize', pad);
+    }
+    var ja = lang === 'ja', name, next = '', btn;
+    if (key === 'index') {
+      name = ja ? 'Harmony｜横浜の国際交流イベント' : 'Harmony · International events in Yokohama';
+      var n0 = events[0];
+      next = n0 ? (ja ? '次回 ' : 'Next: ') + dateLabel(n0) + ' ' + timeRange(n0) + ' · ' + (ja ? TYPES[n0.type].ja : TYPES[n0.type].en) : '';
+      btn = ja ? 'イベントを見る' : 'See events';
+    } else {
+      var t = TYPES[key];
+      name = ja ? t.ja : t.en;
+      var up = ofType(key).filter(function (e) { return !isFull(e); });
+      next = up.length ? (ja ? '次回 ' : 'Next: ') + dateLabel(up[0]) + ' ' + timeRange(up[0]) : (ja ? '日程は近日公開' : 'Next date coming soon');
+      btn = ja ? '申し込む' : 'Sign up';
+    }
+    $('.ab-name', bar).textContent = name;
+    $('.ab-next', bar).textContent = next;
+    $('.ab-next', bar).hidden = !next;
+    $('.ab-btn', bar).innerHTML = esc(btn) + ' <span aria-hidden="true">→</span>';
+  }
+
+  function renderAll() { renderTop(); renderDates(); renderForms(); propagateFrom(); renderBar(); }
 
   function openMenu() {
     var m = $('#site-menu'); if (!m) return;
