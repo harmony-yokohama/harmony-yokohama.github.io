@@ -47,7 +47,7 @@
     sake: { page: 'sake.html', ja: '日本酒テイスティング', en: 'Sake Tasting',
       priceJa: '4,000円（日本酒テイスティング込み）', priceEn: '¥4,000 · sake tasting included',
       photos: [['assets/lp/sk-community.jpg', '50% 45%']], alt: 'Group photo from the sake night' },
-    matcha: { page: 'matcha.html', ja: '抹茶・和菓子・書道', en: 'Matcha, Sweets & Calligraphy',
+    matcha: { page: 'matcha.html', ja: '抹茶・和菓子・書道', en: 'Matcha, Sweets & Calligraphy', barEn: 'Matcha & Calligraphy',
       priceJa: '4,000円（材料込み）', priceEn: '¥4,000 · materials included',
       photos: [['assets/lp/matcha-2493.jpg', '48% 50%']], alt: 'A bowl of freshly whisked matcha held over tatami' },
     yoga: { page: 'yoga.html', ja: '朝ヨガと抹茶の会', en: 'Morning Yoga & Matcha',
@@ -543,9 +543,9 @@
         '#apply-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:' + color + ';color:#FFFFFF;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:' + (key === 'yoga' ? "'Zen Kaku Gothic New',sans-serif" : "'Noto Sans JP',sans-serif") + ';box-shadow:0 -6px 24px rgba(0,0,0,.12)}' +
         '#apply-bar .ab-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:16px}' +
         '#apply-bar .ab-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}' +
-        '#apply-bar .ab-name{font-family:' + (key === 'yoga' ? "'Shippori Mincho',serif;font-weight:500" : "'Manrope','Noto Sans JP',sans-serif;font-weight:800") + ';font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-        '#apply-bar .ab-next{font-size:13px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-        '#apply-bar .ab-btn{flex:none;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:' + (key === 'yoga' ? '2px' : '999px') + ';background:#FFFFFF;color:' + color + ';font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}' +
+        '#apply-bar .ab-name{font-family:' + (key === 'yoga' ? "'Shippori Mincho',serif;font-weight:500" : "'Manrope','Noto Sans JP',sans-serif;font-weight:800") + ';font-size:15px}' +
+        '#apply-bar .ab-next{font-size:12.5px;opacity:.9}' +
+        '#apply-bar .ab-btn{flex:none;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:' + (key === 'yoga' ? '2px' : '999px') + ';background:#FFFFFF;color:' + color + ';font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}' +
         '#apply-bar .ab-btn:hover{opacity:.9}' +
         '@media (min-width:1000px){#apply-bar{padding:14px 40px}#apply-bar .ab-name{font-size:17px}#apply-bar .ab-next{font-size:14px}#apply-bar .ab-btn{height:52px;padding:0 30px;font-size:16px}}';
       document.head.appendChild(css);
@@ -566,13 +566,13 @@
     }
     var ja = lang === 'ja', name, next = '', btn;
     if (key === 'index') {
-      name = ja ? 'Harmony｜横浜の国際交流イベント' : 'Harmony · International events in Yokohama';
+      name = ja ? 'Harmonyのイベント' : 'Harmony events';
       var n0 = events[0];
-      next = n0 ? (ja ? '次回 ' : 'Next: ') + dateLabel(n0) + ' ' + timeRange(n0) + ' · ' + (ja ? TYPES[n0.type].ja : TYPES[n0.type].en) : '';
+      next = n0 ? (ja ? '次回 ' : 'Next: ') + dateLabel(n0) + ' · ' + (ja ? TYPES[n0.type].ja : TYPES[n0.type].en) : '';
       btn = ja ? 'イベントを見る' : 'See events';
     } else {
       var t = TYPES[key];
-      name = ja ? t.ja : t.en;
+      name = ja ? t.ja : (t.barEn || t.en);
       var up = ofType(key).filter(function (e) { return !isFull(e); });
       next = up.length ? (ja ? '次回 ' : 'Next: ') + dateLabel(up[0]) + ' ' + timeRange(up[0]) : (ja ? '日程は近日公開' : 'Next date coming soon');
       btn = ja ? '申し込む' : 'Sign up';
@@ -581,6 +581,7 @@
     $('.ab-next', bar).textContent = next;
     $('.ab-next', bar).hidden = !next;
     $('.ab-btn', bar).innerHTML = esc(btn) + ' <span aria-hidden="true">→</span>';
+    document.body.style.paddingBottom = bar.offsetHeight + 'px';
   }
 
   function renderAll() { renderTop(); renderDates(); renderForms(); propagateFrom(); renderBar(); }
