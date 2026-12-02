@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&amp;family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Manrope:wght@700&amp;family=Shippori+Mincho:wght@500&amp;family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
 <style>
 :root{
   --bg:#F7F4EC; --bg2:#EFEADF; --ink:#2B2A26; --sub:#4D4A42; --note:#6E6754;
@@ -26,7 +26,8 @@
   --mincho:'Shippori Mincho',serif; --gothic:'Zen Kaku Gothic New',sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gothic);font-size:16px;line-height:2;letter-spacing:.04em;-webkit-font-smoothing:antialiased;word-break:auto-phrase;text-wrap:pretty}
 h1,h2,h3{font-family:var(--mincho);font-weight:500;margin:0;letter-spacing:.08em;text-wrap:balance}
 p{margin:0}
@@ -50,15 +51,34 @@ img{max-width:100%;display:block}
 .sec-head h2{font-size:30px;line-height:1.7;margin-top:22px}
 .rule{height:1px;background:var(--rule);border:0;margin:0}
 
-/* header */
-header{position:sticky;top:0;z-index:10;background:rgba(247,244,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
-header .wrap{display:flex;align-items:center;gap:40px;height:72px;max-width:1240px}
-.logo{font-family:var(--mincho);font-size:18px;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:28px;margin-left:auto;font-size:13px;letter-spacing:.1em}
-nav a{text-decoration:none;color:var(--sub)}
-nav a:hover{color:var(--main)}
-header .btn{padding:11px 22px;font-size:13px}
-header .btn::after{width:14px}
+/* header (same layout as the other Harmony LPs) */
+.hd{position:relative;background:var(--bg)}
+.hd-in{max-width:1392px;margin:0 auto;padding:28px 56px;display:flex;align-items:center;gap:28px}
+.hd-logo{display:flex;align-items:center;text-decoration:none;margin-right:auto;flex:none}
+.hd-logo img{display:block;height:38px;width:auto}
+.hd-nav{display:flex;align-items:center;gap:28px;font-size:14px;letter-spacing:.06em}
+.hd-nav a{color:var(--ink);text-decoration:none}
+.hd-nav a:hover{color:var(--main)}
+.hd-nav .hd-all{font-family:Manrope,var(--gothic);font-weight:700;letter-spacing:0}
+.hd-btn{padding:11px 22px;font-size:13px}
+.hd-btn::after{width:14px}
+.hd-menu{display:none;width:44px;height:44px;border-radius:999px;border:0;background:var(--ink);color:#F7F4EC;font-size:16px;cursor:pointer}
+.site-menu{position:fixed;inset:0;z-index:100;background:rgba(20,20,20,.45);display:flex;justify-content:flex-end}
+.site-menu__panel{width:min(420px,100%);height:100%;overflow-y:auto;background:#FFFFFF;color:#141414;box-sizing:border-box;padding:20px 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;animation:menuin .25s ease}
+.site-menu__top{display:flex;align-items:center;justify-content:space-between}
+.site-menu__logo{display:flex;align-items:center;gap:10px;font-family:'Instrument Serif','Manrope',serif;font-size:26px;color:#141414;text-decoration:none}
+.site-menu__close{width:44px;height:44px;border-radius:999px;border:1px solid #E4DED3;background:#FFFFFF;font-size:24px;line-height:1;color:#141414}
+.site-menu ul{list-style:none;margin:28px 0 0;padding:0}
+.site-menu li a{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-bottom:1px solid #EEE9E0;color:#141414;text-decoration:none}
+.site-menu .m-en{font-family:'Instrument Serif','Manrope',serif;font-size:26px;line-height:1.1}
+.site-menu .m-ja{font-size:13px;color:#5B6470}
+.site-menu__foot{margin-top:auto;padding-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}
+.site-menu__foot a{color:#141414}
+.site-menu__lang{display:inline-flex;border:1px solid #141414;border-radius:999px;overflow:hidden}
+.site-menu__lang button{border:0;background:transparent;color:#141414;height:38px;padding:0 14px;font-size:13px}
+.site-menu__lang button[aria-pressed=true]{background:#141414;color:#FFFFFF;font-weight:700}
+@keyframes menuin{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+html.menu-open{overflow:hidden}
 
 /* hero */
 .hero{padding:96px 0 120px}
@@ -135,7 +155,7 @@ header .btn::after{width:14px}
 .reserve .btn{margin-top:40px}
 
 footer{border-top:1px solid var(--rule);padding:56px 0 64px;text-align:center;color:var(--note);font-size:13px}
-footer .logo{display:block;color:var(--ink);font-size:17px;margin-bottom:16px}
+footer .logo{display:block;font-family:var(--mincho);letter-spacing:.14em;color:var(--ink);font-size:17px;margin-bottom:16px}
 footer p+p{margin-top:6px}
 footer a{color:var(--sub)}
 footer .fine{margin-top:18px;font-size:11px}
@@ -188,11 +208,11 @@ footer .fine{margin-top:18px;font-size:11px}
 /* phone */
 @media (max-width:860px){
   .wrap{padding:0 20px}
-  nav{display:none}
-  header .wrap{height:60px;gap:16px}
-  .logo{font-size:15px}
-  header .btn{margin-left:auto;padding:9px 16px}
-  html{scroll-padding-top:60px}
+  .hd-in{padding:14px 16px;gap:8px}
+  .hd-logo img{height:32px}
+  .hd-nav{display:none}
+  .hd .hd-btn{width:auto;padding:0 16px;height:40px;font-size:13px;flex:none}
+  .hd-menu{display:inline-flex;align-items:center;justify-content:center}
   .sec{padding:96px 0}
   .sec-head{margin-bottom:48px}
   .sec-head h2,.teacher h2,.reserve h2{font-size:23px}
@@ -206,7 +226,6 @@ footer .fine{margin-top:18px;font-size:11px}
   .info span:last-child{border-bottom:0}
   .info span+span::before{display:none}
   .btn{width:100%;padding:18px 20px}
-  header .btn{width:auto}
   .concept .em{font-size:18px}
   .step{grid-template-columns:52px 1fr;gap:16px;padding:36px 0}
   .step .num{font-size:32px}
@@ -245,17 +264,19 @@ src="https://www.facebook.com/tr?id=2521405151686307&ev=PageView&noscript=1"
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a href="#top" class="logo">朝ヨガと抹茶の会</a>
-    <nav>
+<header class="hd">
+  <div class="hd-in">
+    <a href="index.html" class="hd-logo" aria-label="Harmony"><img decoding="async" src="assets/logo/harmony-logo.svg" alt="Harmony" width="133" height="38"></a>
+    <nav class="hd-nav">
+      <a href="index.html#events" class="hd-all">← All events</a>
       <a href="#concept">コンセプト</a>
       <a href="#flow">当日の流れ</a>
       <a href="#overview">開催概要</a>
       <a href="#teacher">講師</a>
       <a href="#faq">よくある質問</a>
     </nav>
-    <a href="#reserve" class="btn">予約する</a>
+    <a href="#form" class="btn hd-btn">予約する</a>
+    <button type="button" class="hd-menu" aria-label="Menu" data-menu>≡</button>
   </div>
 </header>
 
@@ -435,6 +456,13 @@ src="https://www.facebook.com/tr?id=2521405151686307&ev=PageView&noscript=1"
   </div>
 </footer>
 
+<div class="site-menu" id="site-menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="site-menu__panel">
+    <div class="site-menu__top"><a href="index.html" class="site-menu__logo"><img src="assets/logo/harmony-logo.svg" alt="Harmony" width="155" height="44" style="display:block;height:44px;width:auto"></a><button type="button" class="site-menu__close" data-menu-close aria-label="Close">×</button></div>
+    <ul><li><a href="index.html#events"><span class="m-en">Upcoming Events</span><span class="m-ja">開催予定のイベント</span></a></li><li><a href="language-exchange.html"><span class="m-en">Language Exchange</span><span class="m-ja">言語交換</span></a></li><li><a href="board-games.html"><span class="m-en">Board Games</span><span class="m-ja">ボードゲーム</span></a></li><li><a href="sake.html"><span class="m-en">Sake Tasting</span><span class="m-ja">日本酒テイスティング</span></a></li><li><a href="matcha.html"><span class="m-en">Matcha &amp; Calligraphy</span><span class="m-ja">抹茶・和菓子・書道</span></a></li><li><a href="yoga.html" aria-current="page"><span class="m-en">Morning Yoga &amp; Matcha</span><span class="m-ja">朝ヨガと抹茶の会</span></a></li><li><a href="index.html#about"><span class="m-en">About HARMONY</span><span class="m-ja">HARMONYについて</span></a></li><li><a href="index.html#faq"><span class="m-en">FAQ</span><span class="m-ja">よくある質問</span></a></li></ul>
+    <div class="site-menu__foot"><a href="https://www.instagram.com/harmony_community_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.meetup.com/yokohama-meetup-group-harmony/" target="_blank" rel="noopener">Meetup</a></div>
+  </div>
+</div>
 <script>window.HARMONY_PAGE={"slug": "yoga", "type": "yoga", "jaOnly": true};</script>
 <script src="assets/lp/site.js?v=yoga20261202b" defer></script>
 </body>
