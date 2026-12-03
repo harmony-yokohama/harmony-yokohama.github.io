@@ -259,6 +259,7 @@
     paintToggles();
     renderAll();
     markJa();
+    $$('[data-ph-en]').forEach(function (el) { if (el.__ph == null) el.__ph = el.getAttribute('placeholder') || ''; el.setAttribute('placeholder', lang === 'en' ? el.getAttribute('data-ph-en') : el.__ph); });
     if (typeof fitText === 'function') fitText();
   }
 
