@@ -549,7 +549,8 @@
   /* -------------------------------------------------------------- misc UI */
 
   /* --------------------------------------------- sign-up bar (fixed at the bottom, PC and phone) */
-  var BAR_COLOR = { language: '#C8432A', boardgame: '#5B3A6E', sake: '#1E3A5F', matcha: '#5F7F45', yoga: '#9A5638', index: '#C8432A' };
+  var BAR_COLOR = { language: '#C8432A', boardgame: '#5B3A6E', sake: '#1E3A5F', matcha: '#5F7F45', yoga: '#EDB1BA', index: '#C8432A' };
+  var BAR_TEXT = { yoga: '#2B2A26' };
   function renderBar() {
     var key = PAGE.slug === 'index' ? 'index' : PAGE.type;
     var color = BAR_COLOR[key]; if (!color) return;
@@ -557,12 +558,12 @@
     if (!bar) {
       var css = document.createElement('style');
       css.textContent = '.sticky-cta{display:none!important}' +
-        '#apply-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:' + color + ';color:#FFFFFF;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:' + (key === 'yoga' ? "'Zen Kaku Gothic New',sans-serif" : "'Noto Sans JP',sans-serif") + ';box-shadow:0 -6px 24px rgba(0,0,0,.12)}' +
+        '#apply-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:' + color + ';color:' + (BAR_TEXT[key] || '#FFFFFF') + ';padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:' + (key === 'yoga' ? "'Zen Kaku Gothic New',sans-serif" : "'Noto Sans JP',sans-serif") + ';box-shadow:0 -6px 24px rgba(0,0,0,.12)}' +
         '#apply-bar .ab-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:16px}' +
         '#apply-bar .ab-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}' +
         '#apply-bar .ab-name{font-family:' + (key === 'yoga' ? "'Shippori Mincho',serif;font-weight:500" : "'Manrope','Noto Sans JP',sans-serif;font-weight:800") + ';font-size:15px}' +
         '#apply-bar .ab-next{font-size:12.5px;opacity:.9}' +
-        '#apply-bar .ab-btn{flex:none;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:' + (key === 'yoga' ? '2px' : '999px') + ';background:#FFFFFF;color:' + color + ';font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}' +
+        '#apply-bar .ab-btn{flex:none;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:' + (key === 'yoga' ? '2px' : '999px') + ';background:#FFFFFF;color:' + (BAR_TEXT[key] || color) + ';font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}' +
         '#apply-bar .ab-btn:hover{opacity:.9}' +
         '@media (min-width:1000px){#apply-bar{padding:14px 40px}#apply-bar .ab-name{font-size:17px}#apply-bar .ab-next{font-size:14px}#apply-bar .ab-btn{height:52px;padding:0 30px;font-size:16px}}';
       document.head.appendChild(css);
