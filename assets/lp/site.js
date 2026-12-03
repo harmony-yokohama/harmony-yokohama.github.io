@@ -234,6 +234,21 @@
     try { var s = localStorage.getItem('harmony-lang'); if (s === 'ja' || s === 'en') return s; } catch (e) {}
     return (navigator.language || 'ja').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
   }
+  // Japanese lines shown on English pages (bilingual subtitles etc.) still need phrase-based line breaks,
+  // otherwise words like アカウント get split. Mark them lang="ja" so word-break:auto-phrase applies.
+  var jaCss = document.createElement('style');
+  jaCss.textContent = '[data-autoja]{word-break:auto-phrase}';
+  document.head.appendChild(jaCss);
+  function markJa() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-autoja]'), function (el) { el.removeAttribute('lang'); el.removeAttribute('data-autoja'); });
+    if (lang === 'ja') return;
+    var tw = document.createTreeWalker(document.body, 4), n, seen = [];
+    while ((n = tw.nextNode())) {
+      var el = n.parentElement;
+      if (!el || el.closest('script,style') || seen.indexOf(el) >= 0) continue;
+      if (/[぀-ヿ一-鿿]/.test(n.nodeValue) && !el.closest('[lang]:not(html)')) { el.setAttribute('lang', 'ja'); el.setAttribute('data-autoja', ''); seen.push(el); }
+    }
+  }
   function setLang(l, save) {
     lang = l === 'en' ? 'en' : 'ja';
     document.documentElement.lang = lang;
@@ -243,6 +258,7 @@
     applyTitle();
     paintToggles();
     renderAll();
+    markJa();
     if (typeof fitText === 'function') fitText();
   }
 
