@@ -22,7 +22,7 @@
 <style>
 :root{
   --bg:#F7F4EC; --bg2:#EFEADF; --ink:#2B2A26; --sub:#4D4A42; --note:#6E6754;
-  --main:#F6D4DA; --main-h:#F0C0C8; --main-ink:#B9606F; --matcha:#4A6139; --rule:#CFC7B2;
+  --main:#9A5638; --main-h:#7A4229; --yoga:#F2BCC5; --yoga-ink:#D98796; --matcha:#4A6139; --rule:#CFC7B2;
   --mincho:'Shippori Mincho',serif; --gothic:'Zen Kaku Gothic New',sans-serif;
 }
 *{box-sizing:border-box}
@@ -39,17 +39,18 @@ a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 40px}
 .narrow{max-width:680px;margin:0 auto}
-.en{font-family:var(--mincho);font-size:12px;letter-spacing:.28em;color:var(--main-ink);text-transform:uppercase}
+.en{font-family:var(--mincho);font-size:12px;letter-spacing:.28em;color:var(--main);text-transform:uppercase}
+.en .y{color:var(--yoga-ink)}
 .en .m{color:var(--matcha)}
 .photo{background:repeating-linear-gradient(90deg,#EDE3D6 0 6px,#E3D7C7 6px 7px);overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover}
 .hero-photo{aspect-ratio:4/5}
 .teacher-photo{aspect-ratio:3/4}
 .ph{background:repeating-linear-gradient(90deg,#EDE3D6 0 6px,#E3D7C7 6px 7px);display:flex;align-items:flex-end;justify-content:flex-end;padding:14px 16px;color:var(--note);font-size:11px;letter-spacing:.2em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--main);color:var(--ink);text-decoration:none;font-family:var(--gothic);font-weight:500;font-size:15px;letter-spacing:.12em;padding:18px 36px;border-radius:2px;transition:background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--main);color:#F7F4EC;text-decoration:none;font-family:var(--gothic);font-weight:500;font-size:15px;letter-spacing:.12em;padding:18px 36px;border-radius:2px;transition:background .2s}
 .btn:hover{background:var(--main-h)}
 .btn::after{content:"";width:22px;height:1px;background:currentColor}
-.ph-text{border-bottom:1px dashed var(--main-ink);color:var(--main-ink)}
+.ph-text{border-bottom:1px dashed var(--main);color:var(--main)}
 .sec{padding:80px 0}
 .sec-head{text-align:center;margin-bottom:44px}
 .sec-head h2{font-size:30px;line-height:1.6;margin-top:14px}
@@ -62,7 +63,7 @@ img{max-width:100%;display:block}
 .hd-logo img{display:block;height:38px;width:auto}
 .hd-nav{display:flex;align-items:center;gap:28px;font-size:14px;letter-spacing:.06em}
 .hd-nav a{color:var(--ink);text-decoration:none}
-.hd-nav a:hover{color:var(--main-ink)}
+.hd-nav a:hover{color:var(--main)}
 .hd-nav .hd-all{font-family:Manrope,var(--gothic);font-weight:700;letter-spacing:0}
 .hd-btn{padding:11px 22px;font-size:13px}
 .hd-btn::after{width:14px}
@@ -109,7 +110,7 @@ html.menu-open{overflow:hidden}
 /* flow */
 .steps{border-top:1px solid var(--rule)}
 .step{display:grid;grid-template-columns:96px 1fr;gap:40px;padding:30px 0;border-bottom:1px solid var(--rule)}
-.step .num{font-family:var(--mincho);font-size:44px;line-height:1;color:var(--main-ink)}
+.step .num{font-family:var(--mincho);font-size:44px;line-height:1;color:var(--yoga-ink)}
 .step.mt .num{color:var(--matcha)}
 .step .time{font-size:12px;letter-spacing:.2em;color:var(--note)}
 .step h3{font-size:22px;margin-top:6px;line-height:1.6}
@@ -117,19 +118,19 @@ html.menu-open{overflow:hidden}
 .after{margin-top:24px;text-align:center;color:var(--note);font-size:14px}
 
 /* recommend band */
-.band{background:var(--main);color:var(--ink);padding:72px 0}
-.band .en{color:var(--ink);opacity:.7}
+.band{background:var(--main);color:#F7F4EC;padding:72px 0}
+.band .en{color:#F7F4EC;opacity:.75}
 .band h2{font-size:28px;line-height:1.6;margin-top:14px;text-align:center}
 .band ul{list-style:none;margin:40px auto 0;padding:0;max-width:880px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .band li{display:flex;align-items:center;gap:18px;background:#F7F4EC;color:var(--ink);padding:20px 24px;border-radius:2px;line-height:1.75;font-size:15.5px}
 .band li:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
-.band li .no{flex:none;width:44px;height:44px;border:1px solid var(--main-ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mincho);font-size:15px;color:var(--main-ink);letter-spacing:0}
+.band li .no{flex:none;width:44px;height:44px;border:1px solid var(--main);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mincho);font-size:15px;color:var(--main);letter-spacing:0}
 .band li .tx{flex:1;min-width:0}
 
 /* overview */
 .overview dl{margin:0 auto;border-top:1px solid var(--rule)}
 .overview .row{display:grid;grid-template-columns:150px 1fr;gap:32px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.overview dt{color:var(--main-ink);font-size:14px;letter-spacing:.2em;padding-top:2px}
+.overview dt{color:var(--main);font-size:14px;letter-spacing:.2em;padding-top:2px}
 .overview dd{margin:0}
 .overview dd small{display:block;color:var(--note);font-size:13px;margin-top:2px}
 
@@ -140,7 +141,7 @@ html.menu-open{overflow:hidden}
 .teacher h2{font-size:30px;margin-top:14px;line-height:1.6}
 .tags{display:flex;gap:10px;margin-top:24px}
 .tag{font-family:var(--mincho);font-size:11px;letter-spacing:.3em;padding:5px 12px;border:1px solid currentColor}
-.tag.y{color:var(--main-ink)} .tag.m{color:var(--matcha)}
+.tag.y{color:var(--yoga-ink)} .tag.m{color:var(--matcha)}
 .title{margin-top:18px;font-size:13px;color:var(--note);letter-spacing:.12em}
 .name{font-family:var(--mincho);font-size:26px;margin-top:6px;letter-spacing:.16em}
 .profile{margin-top:18px;color:var(--sub);line-height:2}
@@ -175,42 +176,42 @@ footer .fine{margin-top:18px;font-size:11px}
 .form-title{font-size:24px;text-align:center;margin-top:18px}
 .form-lead{text-align:center;color:var(--note);font-size:14px;margin-top:10px}
 .hf{margin-top:28px;display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--rule);padding-top:28px}
-.hf .req{color:var(--main-ink);white-space:nowrap}
+.hf .req{color:var(--main);white-space:nowrap}
 .hf .hf-label{display:block;font-size:14px;font-weight:500;color:var(--ink);line-height:1.6;letter-spacing:.08em}
 .hf .hf-field{display:block}
 .hf .hf-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .hf input[type=text],.hf input[type=email],.hf select,.hf textarea{display:block;width:100%;height:52px;margin-top:8px;padding:0 16px;border:1px solid var(--rule);border-radius:2px;background:#FFFDF8;font-size:16px;color:var(--ink);font-family:inherit;-webkit-appearance:none;appearance:none}
 .hf select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236E6754' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
 .hf textarea{height:auto;min-height:110px;padding:14px 16px;line-height:1.8;resize:vertical}
-.hf input:focus,.hf select:focus,.hf textarea:focus{outline:none;border-color:var(--main-ink)}
+.hf input:focus,.hf select:focus,.hf textarea:focus{outline:none;border-color:var(--main)}
 .hf .hf-set{border:0;margin:0;padding:0;min-width:0}
 .hf .hf-set legend{padding:0}
 .hf .hf-pills{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
 .hf .hf-pill{position:relative;display:inline-flex}
 .hf .hf-pill input,.hf .hf-check input,.hf .hf-date input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .hf .hf-pill span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--rule);background:#FFFDF8;font-size:14px;color:var(--ink);cursor:pointer;border-radius:2px}
-.hf .hf-pill input:checked+span{background:var(--main);border-color:var(--main);color:var(--ink)}
-.hf .hf-pill input:focus-visible+span,.hf .hf-check input:focus-visible+.hf-box,.hf .hf-date input:focus-visible+.hf-date__in{outline:2px solid var(--main-ink);outline-offset:2px}
+.hf .hf-pill input:checked+span{background:var(--main);border-color:var(--main);color:#F7F4EC}
+.hf .hf-pill input:focus-visible+span,.hf .hf-check input:focus-visible+.hf-box,.hf .hf-date input:focus-visible+.hf-date__in{outline:2px solid var(--main);outline-offset:2px}
 .hf .hf-check{position:relative;display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.8;color:var(--sub);cursor:pointer}
 .hf .hf-box{flex:0 0 20px;height:20px;margin-top:3px;border:1px solid var(--ink);background:#FFFDF8}
-.hf .hf-check input:checked+.hf-box{background:var(--main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='%232B2A26' stroke-width='2'/%3E%3C/svg%3E") center/11px no-repeat;border-color:var(--main)}
+.hf .hf-check input:checked+.hf-box{background:var(--main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='%23F7F4EC' stroke-width='2'/%3E%3C/svg%3E") center/11px no-repeat;border-color:var(--main)}
 .hf .hf-dates{margin-top:10px;display:grid;gap:10px}
 .hf .hf-date{position:relative;display:block;cursor:pointer}
 .hf .hf-date__in{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--rule);background:#FFFDF8}
 .hf .hf-date__dot{flex:0 0 20px;height:20px;border:1px solid var(--ink);display:inline-flex;align-items:center;justify-content:center}
-.hf .hf-date input:checked+.hf-date__in{border-color:var(--main-ink);box-shadow:inset 0 0 0 1px var(--main-ink)}
+.hf .hf-date input:checked+.hf-date__in{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
 .hf .hf-date input:checked+.hf-date__in .hf-date__dot{background:var(--main);border-color:var(--main)}
-.hf .hf-date input:checked+.hf-date__in .hf-date__dot::after{content:"";width:5px;height:10px;margin-top:-3px;border:solid #2B2A26;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.hf .hf-date input:checked+.hf-date__in .hf-date__dot::after{content:"";width:5px;height:10px;margin-top:-3px;border:solid #F7F4EC;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .hf .hf-date input:disabled+.hf-date__in{opacity:.5;cursor:not-allowed}
 .hf .hf-date__md{font-family:var(--mincho);font-size:22px;color:var(--ink);line-height:1.2}
 .hf .hf-date__md small{font-size:14px}
 .hf .hf-date__time{display:block;font-size:13px;color:var(--note)}
-.hf .hf-date__left{display:block;font-size:12px;color:var(--main-ink)}
+.hf .hf-date__left{display:block;font-size:12px;color:var(--main)}
 .hf .hf-none{margin-top:10px;padding:16px 18px;border:1px dashed var(--rule);color:var(--note);font-size:14px}
 .hf .hf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .hf .hf-msg{white-space:pre-line;padding:14px 16px;font-size:14px;line-height:1.8}
 .hf .hf-msg.ok{background:#EEF1E8;color:var(--matcha);border:1px solid #C9D3BC}
-.hf .hf-msg.err{background:#FBEDEF;color:var(--main-ink);border:1px solid #E2C6B8}
+.hf .hf-msg.err{background:#F6E9E2;color:var(--main-h);border:1px solid #E2C6B8}
 .hf .hf-submit{border:0;width:100%;cursor:pointer;font-size:16px;padding:20px}
 .hf .hf-submit:disabled{opacity:.6;cursor:wait}
 .hf-notes{font-size:12.5px;color:var(--note);line-height:2}
@@ -300,7 +301,7 @@ src="https://www.facebook.com/tr?id=2521405151686307&ev=PageView&noscript=1"
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="en">Morning Yoga <span class="m">&amp; Matcha</span></p>
+      <p class="en"><span class="y">Morning Yoga</span> <span class="m">&amp; Matcha</span></p>
       <h1><span class="kw kw-y">ヨガ</span>でほどいて、<br><span class="kw kw-m">抹茶</span>を点てる、<br>週末の朝。</h1>
       <p class="lead">港の見える丘公園の文学館の和室で、朝⁠の⁠9⁠0⁠分。やさしいヨガで呼吸をと⁠と⁠の⁠え⁠た⁠あ⁠と、自分の手で抹茶を点てていただきます。は⁠じ⁠め⁠て⁠の⁠方⁠も⁠、⁠ど⁠う⁠ぞ気負わずに。</p>
       <p class="info"><span>12月19日（土）9:30–11:00</span><span>定員9名</span><span>3,000円</span></p>
@@ -477,6 +478,6 @@ src="https://www.facebook.com/tr?id=2521405151686307&ev=PageView&noscript=1"
 </div>
 <script>window.HARMONY_PAGE={"slug": "yoga", "type": "yoga"};</script>
 <script>window.HARMONY_I18N={"コンセプト": "Concept", "当日の流れ": "The Morning", "開催概要": "Details", "講師": "Instructor", "よくある質問": "FAQ", "予約する": "Book", "ヨガでほどいて、": "Unwind with yoga,", "抹茶を点てる、": "whisk your matcha,", "週末の朝。": "start the weekend.", "港の見える丘公園の文学館の和室で、朝⁠の⁠9⁠0⁠分。やさしいヨガで呼吸をと⁠と⁠の⁠え⁠た⁠あ⁠と、自分の手で抹茶を点てていただきます。は⁠じ⁠め⁠て⁠の⁠方⁠も⁠、⁠ど⁠う⁠ぞ気負わずに。": "90 minutes in the morning, in the tatami room of the literature museum in Minato-no-Mieru-Oka Park. After gentle yoga to settle your breathing, you whisk and enjoy your own bowl of matcha. First time? Just come as you are.", "12月19日（土）9:30–11:00": "Sat, Dec 19 · 9:30–11:00", "定員9名": "Up to 9 people", "3,000円": "¥3,000", "12月19日の朝を予約する": "Book the Dec 19 morning", "週末の朝を、": "Start your weekend morning", "ヨガと抹茶からはじめる。": "with yoga and matcha.", "少しだけ早起きして、": "Get up a little earlier,", "自分のための時間からはじめませんか。": "and begin with time just for yourself.", "ヨガでからだをほどいたら、自分の手で抹茶を一服。11時に終わるので、そ⁠の⁠あ⁠と⁠の⁠休⁠日はまるごと自由です。": "Loosen up with yoga, then whisk a bowl of matcha with your own hands. We finish at 11:00, so the rest of your day off is all yours.", "ご案内するのは、ヨガと茶道の両方を歩⁠ん⁠で⁠き⁠た講師です。": "Your guide has trained in both yoga and the tea ceremony.", "ほどく、点てる、いただく。": "Unwind, whisk, savor.", "ヨガ": "Yoga", "朝のからだを、呼吸に合わせてゆっくりほどきます。か⁠ら⁠だ⁠の⁠硬⁠さは気にしなくて大丈夫です。無理なく、気持ちよく動けるところまでで十分です。": "Gently loosen your morning body in time with your breath. Don't worry about being stiff — just move as far as feels comfortable.", "抹茶を点てる": "Whisk your matcha", "茶筅の持ち方、お湯の量、手の動かし方を教わりながら、自⁠分⁠の⁠一⁠杯を点てます。きれいな泡にならなくても大丈夫。点てる時⁠間⁠そ⁠の⁠も⁠のを楽しんでください。": "Learn how to hold the chasen whisk, how much water to use and how to move your hand, then whisk your own bowl. It's fine if the foam isn't perfect — enjoy the time spent whisking.", "抹茶をいただく": "Enjoy your matcha", "自分で点てた一服を、静かにいただきます。正座は自由です。足をくずして、ゆっくり余韻を味わってください。": "Quietly enjoy the bowl you whisked yourself. No need to kneel — sit however you like and take your time.", "終わったあとは、希望者でみんなでご飯に行くこともできます（自由参加・各自負担）。": "Afterwards, anyone who likes can go for a meal together (optional, pay your own way).", "こんな方に、": "A morning made for", "来ていただきたい朝です。": "people like you.", "慌ただしい毎日の中で、一⁠度⁠立⁠ち⁠止⁠ま⁠り⁠た⁠い": "You want to pause for a moment in your busy days", "ヨガに興味はあるけれど、スタジオに通うのはまだ迷っている": "You're curious about yoga but not ready to join a studio", "お茶を点ててみたいけれど、作法が難しそうで踏み出せずにいた": "You'd like to try making tea but the etiquette seemed daunting", "ひとりで静かに参加できる場所を探している": "You're looking for a quiet place you can join on your own", "週末に、すてきな朝活をしてみたい": "You'd like a lovely morning routine on the weekend", "日時": "Date", "2026年12月19日（土）9:30–11:00": "Sat, December 19, 2026 · 9:30–11:00", "受付 9:20〜": "Check-in from 9:20", "会場": "Venue", "神奈川近代文学館 和室": "Japanese-style room, Kanagawa Museum of Modern Literature", "横浜市中区山手町110 港の見える丘公園内": "110 Yamate-cho, Naka-ku, Yokohama (inside Minato-no-Mieru-Oka Park)", "アクセス": "Access", "みなとみらい線「元町・中華街」駅 6番出口から徒歩約10分": "10 min walk from Exit 6, Motomachi-Chukagai Station (Minatomirai Line)", "参加費": "Fee", "3,000円（抹茶付き）": "¥3,000 (matcha included)", "当日、現金またはPayPayでお支払いください": "Pay on the day, in cash or PayPay", "定員": "Capacity", "9名（少人数制）": "9 people (small group)", "持ち物": "What to bring", "動きやすく脱ぎ着しやすい服装、着替え、ヨガマットまたは大きめのバスタオル、お飲み物": "Comfortable, easy-to-layer clothes, a change of clothes, a yoga mat or large bath towel, and a drink", "対象": "Who it's for", "ヨガ・茶道がはじめての方も歓迎": "Beginners to yoga and the tea ceremony are welcome", "男女どなたでもご参加いただけます": "Open to everyone, men and women", "この朝をご案内する人": "Your guide this morning", "ヨガインストラクター／茶道 裏千家 資格保持": "Yoga instructor / Urasenke tea ceremony qualification", "裏千家で茶道を学び、資格を取得。からだをととのえるヨガと、心をしずめる一服。ふたつに共通する「いま、ここに戻る時間」⁠を、はじめての方にも心地よく届けています。": "She studied the tea ceremony at Urasenke and is qualified to teach it. Yoga that settles the body, a bowl of tea that calms the mind — she shares the \"time to come back to here and now\" they have in common, in a way that feels easy even for first-timers.", "「がんばるためではなく、ゆるめるための朝に。": "\"A morning not for pushing yourself, but for letting go.", "上手に点てることよりも、一服をおいしいと感じる時間を大切にしています。」": "Rather than whisking perfectly, I value the moment you find a bowl of tea delicious.\"", "いつもの朝を、": "Make an ordinary morning special,", "自分で点てた一杯で。": "with a bowl you whisked.", "慌ただしい毎日のなかで、ほんの90分だけ、なにもしない自分に戻る朝です。9名だけの静かな会なので、お席がなくなる前にどうぞお早めに。": "Just 90 minutes in a busy week to be someone who does nothing at all. It's a quiet group of only 9, so please book early before the spots are gone.", "予約フォーム": "Booking Form", "1分ほどで終わります。送信後、確認メールが届きます。": "Takes about a minute. You'll get a confirmation email after sending.", "参加する日": "Date", "受付中の日程は、公開後にここに表示されます。": "Open dates will appear here once they're published.", "国籍": "Nationality", "日本人": "Japanese", "日本人以外": "Not Japanese", "お名前（ニックネーム可）": "Name (nickname is fine)", "メールアドレス": "Email", "出身国・地域": "Country / region", "年代": "Age", "参加のきっかけ（複数選択可）": "Why are you joining? (choose any)", "ヨガをしてみたい": "I want to try yoga", "抹茶を点ててみたい": "I want to whisk matcha", "リフレッシュしたい": "I want to refresh", "ひとりで静かに過ごしたい": "I want some quiet time alone", "和室で過ごしてみたい": "I want to spend time in a tatami room", "Harmonyは初めてですか？": "Is this your first time at Harmony?", "はい": "Yes", "2回目以上": "I've been before", "何で知りましたか？": "How did you hear about us?", "Instagram広告": "Instagram ad", "友達の紹介": "A friend", "Google検索・マップ": "Google search / Maps", "その他": "Other", "メッセージ（任意）": "Message (optional)", "入力した情報を、イベントの運営と連絡のためにHarmonyが使うことに同意します": "I agree that Harmony may use this information to run the event and contact me", "申し込む": "Sign up", "参加費は当日、現金またはPayPayでお支払いください。": "Please pay on the day, in cash or PayPay. ", "キャンセルは前日22時までに、確認メールへの返信でお知らせください。": "To cancel, please reply to the confirmation email by 10 pm the day before. ", "イベント中に撮影した写真は、HarmonyのSNS（Instagramなど）に掲載することがあります。写りたくない方は、当日スタッフにお声がけください。": "Photos taken during the event may be posted on Harmony's social media (such as Instagram). If you'd rather not appear, just tell a staff member on the day.", "問": "Q", "ヨガも茶道もはじめてです。": "I've never done yoga or the tea ceremony.", "答": "A", "どちらも経験は要りません。ひ⁠と⁠つ⁠ず⁠つ丁寧にお伝えします。": "No experience needed for either. We'll guide you step by step.", "からだが硬いのですが、ついていけますか？": "I'm not very flexible. Will I be able to keep up?", "大丈夫です。ポーズの完成度ではなく、呼吸と心地よさを大切にするクラスです。": "Yes. This class is about breathing and feeling good, not perfect poses.", "正座は苦手なのですが。": "I find kneeling (seiza) hard.", "正座は自由です。楽な姿勢でお過ごしください。": "You don't have to kneel. Sit however is comfortable.", "男性も参加できますか？": "Can men join?", "はい、男女どなたでもご参加いただけます。": "Yes, everyone is welcome, men and women.", "ひとりで参加しても大丈夫ですか？": "Is it OK to come on my own?", "もちろんです。少人数の静かな会なので、おひとりでも落ち着いて過ごせます。": "Of course. It's a small, quiet group, so you can relax even on your own.", "服装と持ち物は？": "What should I wear and bring?", "動きやすく、脱ぎ着しやすい服装でお越しください。着替えと、ヨガマットまたは大きめのバスタオルをご持参ください。抹茶とお茶道具はすべてこちらで用意します。": "Please come in comfortable, easy-to-layer clothes. Bring a change of clothes and a yoga mat or large bath towel. We provide all the matcha and tea utensils.", "キャンセルはできますか？": "Can I cancel?", "抹茶を人数分ご用意するため、キャンセルは前日22時までに、確認メールへの返信でお知らせください。": "We prepare matcha for the exact number of guests, so please cancel by 10 pm the day before by replying to the confirmation email.", "朝ヨガと抹茶の会": "Morning Yoga & Matcha", "主催：": "Hosted by ", "｜お問い合わせ：": " | Contact: ", "Harmonyのほかのイベントを見る": "See Harmony's other events", "広告の効果を測るため、このサイトではMeta（Facebook・Instagram）⁠の計測ツールを使っています。": "This site uses Meta (Facebook / Instagram) measurement tools to measure ad performance.", "開催予定のイベント": "Upcoming Events", "言語交換": "Language Exchange", "ボードゲーム": "Board Games", "日本酒テイスティング": "Sake Tasting", "抹茶・和菓子・書道": "Matcha, Sweets & Calligraphy", "HARMONYについて": "About Harmony", "__title": "Morning Yoga & Matcha | Harmony Yokohama", "でほどいて、": " to unwind,", "抹茶": "Matcha", "を点てる、": " to whisk,"};</script>
-<script src="assets/lp/site.js?v=pink1203b" defer></script>
+<script src="assets/lp/site.js?v=terra1203" defer></script>
 </body>
 </html>

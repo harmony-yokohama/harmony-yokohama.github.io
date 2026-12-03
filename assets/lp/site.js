@@ -549,8 +549,8 @@
   /* -------------------------------------------------------------- misc UI */
 
   /* --------------------------------------------- sign-up bar (fixed at the bottom, PC and phone) */
-  var BAR_COLOR = { language: '#C8432A', boardgame: '#5B3A6E', sake: '#1E3A5F', matcha: '#5F7F45', yoga: '#F6D4DA', index: '#C8432A' };
-  var BAR_TEXT = { yoga: '#2B2A26' };
+  var BAR_COLOR = { language: '#C8432A', boardgame: '#5B3A6E', sake: '#1E3A5F', matcha: '#5F7F45', yoga: '#9A5638', index: '#C8432A' };
+  var BAR_TEXT = {};
   function renderBar() {
     var key = PAGE.slug === 'index' ? 'index' : PAGE.type;
     var color = BAR_COLOR[key]; if (!color) return;
