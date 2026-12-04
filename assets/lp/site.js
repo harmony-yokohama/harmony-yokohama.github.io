@@ -22,26 +22,26 @@
     { id: 'event_317355217@meetup.com', type: 'boardgame', start: '2026-11-29T05:30:00.000Z', end: '2026-11-29T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317355217/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317428486@meetup.com', type: 'language', start: '2026-12-06T02:00:00.000Z', end: '2026-12-06T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317428486/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317428491@meetup.com', type: 'boardgame', start: '2026-12-06T05:30:00.000Z', end: '2026-12-06T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317428491/', capacity: 25, spotsLeft: null, full: false },
-    { id: 'event_317627745@meetup.com', type: 'language', start: '2026-12-20T02:00:00.000Z', end: '2026-12-20T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,000円 ＋ お好きなドリンク（300円〜）', feeEn: '1,000 yen + a drink of your choice (from 300 yen)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317627745/', capacity: 25, spotsLeft: null, full: false },
-    { id: 'event_317627750@meetup.com', type: 'boardgame', start: '2026-12-20T05:30:00.000Z', end: '2026-12-20T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,000円 ＋ お好きなドリンク（300円〜）', feeEn: '1,000 yen + a drink of your choice (from 300 yen)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317627750/', capacity: 25, spotsLeft: null, full: false },
+    { id: 'event_317627745@meetup.com', type: 'language', start: '2026-12-20T02:00:00.000Z', end: '2026-12-20T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,000円（1ドリンク込み）', feeEn: '1,000 yen (including one drink)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317627745/', capacity: 25, spotsLeft: null, full: false },
+    { id: 'event_317627750@meetup.com', type: 'boardgame', start: '2026-12-20T05:30:00.000Z', end: '2026-12-20T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,500円（1ドリンク込み）', feeEn: '1,500 yen (including one drink)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317627750/', capacity: 25, spotsLeft: null, full: false },
     { id: 'event_317440006@meetup.com', type: 'sake', start: '2026-12-20T09:00:00.000Z', end: '2026-12-20T11:30:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317440006/', capacity: 18, spotsLeft: null, full: false },
     { id: 'manual-yoga-1219', type: 'yoga', start: '2026-12-19T00:30:00.000Z', end: '2026-12-19T02:00:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317672657/', capacity: 9, spotsLeft: null, full: false },
     { id: 'event_317616643@meetup.com', type: 'matcha', start: '2026-12-26T05:30:00.000Z', end: '2026-12-26T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317616643/', capacity: 18, spotsLeft: null, full: false }
   ];
 
   var FEE_CHANGE = Date.parse('2026-12-19T15:00:00Z'); // 2026-12-20 00:00 JST
-  function isOldFee(e) { return (e.type === 'language' || e.type === 'boardgame') && new Date(e.start).getTime() < FEE_CHANGE; } // through 12/6: ¥1,000 incl. one drink; from 12/20: ¥1,000 + drink (from ¥300)
+  function isOldFee(e) { return e.type === 'boardgame' && new Date(e.start).getTime() < FEE_CHANGE; } // board games: ¥1,000 incl. one drink through 12/6, ¥1,500 incl. one drink from 12/20; language exchange: ¥1,000 incl. one drink on every date
   // Temporary notes (data-until="YYYY-MM-DD", JST) disappear on that day.
   Array.prototype.forEach.call(document.querySelectorAll('[data-until]'), function (el) {
     if (Date.now() >= Date.parse(el.getAttribute('data-until') + 'T00:00:00+09:00')) el.parentNode.removeChild(el);
   });
   var TYPES = {
     language: { page: 'language-exchange.html', ja: '言語交換', en: 'Language Exchange',
-      priceJa: '¥1,000＋ドリンク代（¥300〜）', priceEn: '¥1,000 + drink (from ¥300)', oldPriceJa: 'ドリンク込み ¥1,000', oldPriceEn: '¥1,000 incl. one drink',
+      priceJa: 'ドリンク込み ¥1,000', priceEn: '¥1,000 incl. one drink',
       photos: [['assets/lp/le-world-wait.jpg', '45% 50%'], ['assets/lp/266c9bb51b.jpg', '50% 45%'], ['assets/lp/39820e5d94.jpg', '50% 45%']],
       alt: 'Group photo from a HARMONY language exchange' },
     boardgame: { page: 'board-games.html', ja: 'ボードゲーム', en: 'Board Games',
-      priceJa: '1,000円＋ドリンク代（300円〜）', priceEn: '¥1,000 + drink (from ¥300)', oldPriceJa: '1,000円（1ドリンク込み）', oldPriceEn: '¥1,000 · one drink included',
+      priceJa: '1,500円（1ドリンク込み）', priceEn: '¥1,500 · one drink included', oldPriceJa: '1,000円（1ドリンク込み）', oldPriceEn: '¥1,000 · one drink included',
       photos: [['assets/lp/bg-group-1116.jpg', '50% 60%'], ['assets/lp/p1109-4.jpg', '50% 45%']],
       alt: 'Group photo from a HARMONY board game night' },
     sake: { page: 'sake.html', ja: '日本酒テイスティング', en: 'Sake Tasting',
@@ -274,14 +274,14 @@
       f('img').removeAttribute('loading');
     }
     var note = spotsNote(e);
-    // Language exchange and board games: ¥1,000 incl. one drink through 12/6, ¥1,000 + drink (from ¥300) from 12/20.
+    // Language exchange: ¥1,000 incl. one drink. Board games: ¥1,000 incl. one drink through 12/6, ¥1,500 incl. one drink from 12/20.
     var oldFee = !!t.oldPriceJa && isOldFee(e);
     var price = oldFee ? (lang === 'ja' ? t.oldPriceJa : t.oldPriceEn) : (lang === 'ja' ? t.priceJa : t.priceEn);
     // An event priced differently from its usual type price shows its own fee (from the Events sheet).
     var feeTotal = (/ドリンク/.test(e.feeJa || '') && (e.type === 'language' || e.type === 'boardgame')) ? null : (e.feeJa || '').match(/[\d,]+(?=円)/g); // ignore stale 'drink included' fees
     if (feeTotal) {
       var sum = feeTotal.reduce(function (a, v) { return a + parseInt(v.replace(/,/g, ''), 10); }, 0);
-      var BASE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000 };
+      var BASE = { language: 1000, boardgame: oldFee ? 1000 : 1500, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000 };
       if (BASE[e.type] && sum && sum !== BASE[e.type]) price = lang === 'ja' ? e.feeJa : (e.feeEn || e.feeJa);
     }
     price += (note ? ' · ' + note : '');
@@ -359,12 +359,12 @@
           }
           if (tEl) tEl.textContent = tEl.__orig.html.replace(/^\d\d:\d\d–\d\d:\d\d/, timeRange(e)).replace(/<[^>]+>/g, '');
           if (tEl && lang === 'en') tEl.textContent = tEl.textContent.replace(/神奈川近代文学館\s*和室（[^）]*）/, 'Japanese-style room, Yamate').replace(/Cafe Harmony（横浜・鶴見）/, 'Cafe Harmony, Tsurumi').replace(/鶴見/, 'Tsurumi').replace(/山手/, 'Yamate').replace(/神奈川近代文学館 和室（山手）/, 'Japanese-style room, Yamate');
-          // Fee line in the card: ¥1,000 (language / board games).
+          // Fee line in the card: language ¥1,000; board games ¥1,000 through 12/6, ¥1,500 from 12/20.
           if (e.type === 'language' || e.type === 'boardgame') {
             var tw = document.createTreeWalker(slot, 4), tn;
             while ((tn = tw.nextNode())) {
               if (dEl && dEl.contains(tn) || tEl && tEl.contains(tn)) continue;
-              if (/[¥円]/.test(tn.nodeValue) && /1,[05]00/.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace(/1,[05]00/g, '1,000');
+              if (/[¥円]/.test(tn.nodeValue) && /1,[05]00/.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace(/1,[05]00/g, (e.type === 'boardgame' && !isOldFee(e)) ? '1,500' : '1,000');
             }
           }
           var full = isFull(e);
@@ -521,7 +521,7 @@
         /* Meta Pixel: one Lead per successful sign-up (value = typical price per person, JPY) */
         try {
           if (window.fbq) {
-            var PRICE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000, yoga: 3000 };
+            var PRICE = { language: 1000, boardgame: 1500, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000, yoga: 3000 };
             good.forEach(function (r) {
               var e = events.filter(function (x) { return x.id === r.id; })[0] || {};
               window.fbq('track', 'Lead', { content_name: e.title || r.id, content_category: e.type || '', value: PRICE[e.type] || 1000, currency: 'JPY' });
