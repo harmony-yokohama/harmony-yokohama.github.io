@@ -50,7 +50,7 @@
       photos: [['assets/lp/bg-group-1116.jpg', '50% 60%'], ['assets/lp/p1109-4.jpg', '50% 45%']],
       alt: 'Group photo from a HARMONY board game night' },
     sake: { page: 'sake.html', ja: '日本酒テイスティング', en: 'Sake Tasting',
-      priceJa: '4,000円（日本酒テイスティング込み）', priceEn: '¥4,000 · sake tasting included',
+      priceJa: '4,000円（飲み比べ・おつまみ込み）', priceEn: '¥4,000 · sake tasting & snacks included',
       photos: [['assets/lp/sk-community.jpg', '50% 45%']], alt: 'Group photo from the sake night' },
     matcha: { page: 'matcha.html', ja: '抹茶・和菓子・書道', en: 'Matcha, Sweets & Calligraphy', barEn: 'Matcha & Calligraphy',
       priceJa: '4,000円（材料込み）', priceEn: '¥4,000 · materials included',
@@ -70,7 +70,7 @@
       duplicate: 'このイベントにはすでにお申し込み済みです。', nationality_required: '国籍を選んでください。', group_full: 'この日程は、選んだ国籍の受付枠が埋まりました。別の日程を選んでください。', event_full: 'このイベントは満席になりました。別の日程を選んでください。',
       full: '満席', left: function (n) { return '残り' + n + '席'; }, soon: '近日公開', soonSub: '決まりしだいInstagramでお知らせします',
       igCta: 'Instagramで日程を受け取る', applyDay: 'この日に申し込む', noEvents: '現在、受付中のイベントはありません。最新情報はInstagramでお知らせします。',
-      skOpen: 'NOW BOOKING', skFee: '参加費4,000円（日本酒テイスティング込み）',
+      skOpen: 'NOW BOOKING', skFee: '参加費4,000円（飲み比べ・おつまみ込み）',
       multiOk: function (d) { return d.length + '日程のお申し込みを受け付けました（' + d.join('・') + '）。日程ごとに確認メールをお送りします。'; },
       multiWait: function (d) { return '満席のため、キャンセル待ちで受け付けました：' + d.join('・'); },
       multiDup: function (d) { return 'すでにお申し込み済みでした：' + d.join('・'); }
@@ -84,7 +84,7 @@
       duplicate: "You've already signed up for this event.", nationality_required: 'Please choose your nationality.', group_full: 'Sign-ups for your group are full for this date. Please choose another date.', event_full: 'This event is now full. Please choose another date.',
       full: 'Full', left: function (n) { return n + (n === 1 ? ' spot left' : ' spots left'); }, soon: 'Coming soon', soonSub: "We'll announce the date on Instagram",
       igCta: 'Get the date on Instagram', applyDay: 'Sign up for this date', noEvents: 'No events are open right now. Follow us on Instagram for the next dates.',
-      skOpen: 'NOW BOOKING', skFee: '¥4,000 (sake tasting included)',
+      skOpen: 'NOW BOOKING', skFee: '¥4,000 (sake tasting & snacks included)',
       multiOk: function (d) { return "You're signed up for " + d.length + ' dates (' + d.join(', ') + '). We\'ll send a confirmation email for each.'; },
       multiWait: function (d) { return "These dates are full, so you're on the waitlist: " + d.join(', '); },
       multiDup: function (d) { return "You'd already signed up for: " + d.join(', '); }
