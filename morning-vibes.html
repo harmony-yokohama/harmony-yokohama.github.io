@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunday Morning Vibes｜音楽とハンドドリップコーヒーの朝｜Harmony 横浜・鶴見</title>
+<meta name="description" content="鶴見のレトロ喫茶「Cafe Harmony」で、日曜の朝。好きな曲をみんなのプレイリストに入れて、自分でハンドドリップコーヒーを淹れる。話しても、本を読んでもいい、出入り自由の朝の会です。日曜9:00–10:30｜1,000円（1ドリンク込み）。">
+<link rel="canonical" href="https://harmony-yokohama.github.io/morning-vibes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harmony">
+<meta property="og:title" content="Sunday Morning Vibes｜Harmony 横浜・鶴見">
+<meta property="og:description" content="鶴見のレトロ喫茶「Cafe Harmony」で、日曜の朝。好きな曲をみんなのプレイリストに入れて、自分でハンドドリップコーヒーを淹れる。話しても、本を読んでもいい、出入り自由の朝の会です。日曜9:00–10:30｜1,000円（1ドリンク込み）。">
+<meta property="og:url" content="https://harmony-yokohama.github.io/morning-vibes">
+<meta property="og:image" content="https://harmony-yokohama.github.io/assets/thumbs/20270110_morning-vibes_v1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@700;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<style>
+:root{
+  --bg:#FAF5EC; --bg2:#F1E8DA; --ink:#2A231E; --sub:#54493F; --note:#7A6C5E;
+  --main:#8A5A34; --main-h:#6E4524; --navy:#1F3550; --gold:#E2B887; --gold-ink:#B07A3E; --rule:#DCCDB8;
+  --serif:'Instrument Serif',serif; --sans:'Manrope','Zen Kaku Gothic New',sans-serif; --jp:'Zen Kaku Gothic New',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+.nw{white-space:nowrap}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.95;letter-spacing:.03em;-webkit-font-smoothing:antialiased;word-break:auto-phrase;text-wrap:pretty}
+html[lang=en] body{letter-spacing:.005em}
+h1,h2,h3{font-family:var(--jp);font-weight:700;margin:0;letter-spacing:.04em;text-wrap:balance}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{letter-spacing:0}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+.narrow{max-width:700px;margin:0 auto}
+.en{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.24em;color:var(--main);text-transform:uppercase}
+.en i{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:.02em;font-size:1.5em;color:var(--gold-ink)}
+.photo{background:#E9DECD;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--main);color:#FFF8EE;text-decoration:none;font-family:var(--jp);font-weight:700;font-size:15px;letter-spacing:.08em;padding:18px 36px;border-radius:999px;transition:background .2s}
+.btn:hover{background:var(--main-h)}
+.btn::after{content:"→";font-family:var(--sans)}
+.sec{padding:80px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head h2{font-size:30px;line-height:1.55;margin-top:12px}
+
+/* header */
+.hd{position:relative;background:var(--bg)}
+.hd-in{max-width:1392px;margin:0 auto;padding:28px 56px;display:flex;align-items:center;gap:28px}
+.hd-logo{display:flex;align-items:center;text-decoration:none;margin-right:auto;flex:none}
+.hd-logo img{display:block;height:38px;width:auto}
+.hd-nav{display:flex;align-items:center;gap:26px;font-size:14px;letter-spacing:.04em}
+.hd-nav a{color:var(--ink);text-decoration:none}
+.hd-nav a:hover{color:var(--main)}
+.hd-nav .hd-all{font-family:Manrope,var(--jp);font-weight:700;letter-spacing:0}
+.hd-btn{padding:11px 22px;font-size:13px}
+.hd-lang{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.hd-menu{display:none;width:44px;height:44px;border-radius:999px;border:0;background:var(--ink);color:#FFF8EE;font-size:16px;cursor:pointer}
+.site-menu{position:fixed;inset:0;z-index:100;background:rgba(20,20,20,.45);display:flex;justify-content:flex-end}
+.site-menu__panel{width:min(420px,100%);height:100%;overflow-y:auto;background:#FFFFFF;color:#141414;box-sizing:border-box;padding:20px 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;animation:menuin .25s ease}
+.site-menu__top{display:flex;align-items:center;justify-content:space-between}
+.site-menu__logo{display:flex;align-items:center;gap:10px;font-family:'Instrument Serif','Manrope',serif;font-size:26px;color:#141414;text-decoration:none}
+.site-menu__close{width:44px;height:44px;border-radius:999px;border:1px solid #E4DED3;background:#FFFFFF;font-size:24px;line-height:1;color:#141414}
+.site-menu ul{list-style:none;margin:28px 0 0;padding:0}
+.site-menu li a{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-bottom:1px solid #EEE9E0;color:#141414;text-decoration:none}
+.site-menu .m-en{font-family:'Instrument Serif','Manrope',serif;font-size:26px;line-height:1.1}
+.site-menu .m-ja{font-size:13px;color:#5B6470}
+.site-menu__foot{margin-top:auto;padding-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}
+.site-menu__foot a{color:#141414}
+.site-menu__lang{display:inline-flex;border:1px solid #141414;border-radius:999px;overflow:hidden}
+.site-menu__lang button{border:0;background:transparent;color:#141414;height:38px;padding:0 14px;font-size:13px}
+.site-menu__lang button[aria-pressed=true]{background:#141414;color:#FFFFFF;font-weight:700}
+@keyframes menuin{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+html.menu-open{overflow:hidden}
+
+/* hero */
+.hero{padding:32px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;max-width:1240px}
+.hero .kicker{display:flex;align-items:center;gap:14px;font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.4em;color:var(--navy)}
+.hero .kicker::after{content:"";width:56px;height:1px;background:var(--gold-ink)}
+.hero .logo-type{margin-top:6px;font-family:var(--sans);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy)}
+.hero .logo-type i{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--gold-ink);font-size:1.18em;letter-spacing:0}
+.hero h1{font-size:34px;line-height:1.6;margin-top:26px}
+.hero h1 .kw{background-repeat:no-repeat;background-position:0 100%;background-size:104% .5em;padding:0 .04em .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background-image:linear-gradient(transparent,transparent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M4 15 C 34 9, 66 17, 100 12 S 160 9, 196 13' fill='none' stroke='%23E2B887' stroke-width='12' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M10 18 C 50 14, 96 19, 140 15 S 182 14, 192 16' fill='none' stroke='%23E2B887' stroke-width='6' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E")}
+.hero .lead{margin-top:20px;color:var(--sub);font-size:16px;line-height:2}
+.info{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.info span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#FFFFFF;border:1px solid var(--rule);font-size:14.5px;font-weight:500}
+.info b{font-family:var(--sans);font-weight:800;color:var(--navy)}
+.hero .btn{margin-top:28px}
+.hero-photo{aspect-ratio:4/5;border-radius:28px 28px 28px 120px;position:relative}
+.hero-photo .badge{position:absolute;right:18px;top:18px;background:#C8432A;color:#FFFFFF;font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:.2em;padding:8px 14px;border-radius:999px;transform:rotate(4deg)}
+
+/* what you can do */
+.can{background:var(--navy);color:#F6EEE2}
+.can .en{color:var(--gold)}
+.can .en i{color:var(--gold)}
+.can .sec-head h2{color:#FFFFFF}
+.can .sub{margin-top:12px;color:#C9D2DE;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#FFFFFF;color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .photo{aspect-ratio:4/3}
+.card .tx{padding:18px 20px 22px}
+.card .ic{font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:.2em;color:var(--gold-ink)}
+.card h3{font-size:19px;line-height:1.5;margin-top:6px}
+.card p{margin-top:8px;font-size:14.5px;line-height:1.85;color:var(--sub)}
+
+/* flow */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:#FFFFFF;border:1px solid var(--rule);border-radius:18px;padding:22px 20px}
+.step .num{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--gold-ink)}
+.step h3{font-size:17px;line-height:1.55;margin-top:10px}
+.step p{margin-top:6px;color:var(--sub);font-size:14px;line-height:1.8}
+.after{margin:28px auto 0;max-width:760px;display:flex;align-items:center;gap:16px;justify-content:center;background:var(--bg2);border-radius:999px;padding:14px 26px;font-size:14.5px;color:var(--sub);text-align:left}
+.after a{color:var(--main);font-weight:700;white-space:nowrap}
+
+/* for you */
+.band{background:var(--bg2);padding:72px 0}
+.band h2{font-size:28px;line-height:1.6;margin-top:12px;text-align:center}
+.band ul{list-style:none;margin:36px auto 0;padding:0;max-width:880px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.band li{display:flex;align-items:center;gap:16px;background:#FFFFFF;padding:18px 22px;border-radius:14px;line-height:1.7;font-size:15.5px}
+.band li:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+.band li .no{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:0}
+.band li .tx{flex:1;min-width:0}
+
+/* overview */
+.overview dl{margin:0 auto;border-top:1px solid var(--rule)}
+.overview .row{display:grid;grid-template-columns:150px 1fr;gap:32px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.overview dt{color:var(--main);font-size:14px;font-weight:700;letter-spacing:.12em;padding-top:2px}
+.overview dd{margin:0}
+.overview dd small{display:block;color:var(--note);font-size:13px;margin-top:2px}
+
+/* host */
+.host{background:var(--bg2)}
+.host .grid{display:grid;grid-template-columns:260px 1fr;gap:52px;max-width:900px;margin:0 auto;align-items:center}
+.host .photo{aspect-ratio:3/4;border-radius:22px}
+.host h2{font-size:28px;margin-top:12px;line-height:1.55}
+.host .name{font-family:var(--sans);font-weight:800;font-size:22px;margin-top:18px;color:var(--navy)}
+.host .role{font-size:13px;color:var(--note)}
+.host .profile{margin-top:14px;color:var(--sub);line-height:2}
+
+/* faq */
+.faq{border-top:1px solid var(--rule)}
+.qa{padding:20px 0;border-bottom:1px solid var(--rule)}
+.qa .q,.qa .a{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.qa .q{font-weight:700;font-size:17px;line-height:1.8}
+.qa .a{margin-top:6px;color:var(--sub)}
+.qa .k{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.3}
+.qa .q .k{color:var(--navy)}
+.qa .a .k{color:var(--gold-ink)}
+
+/* reserve */
+.reserve .box{text-align:center;max-width:820px;margin:0 auto}
+.reserve h2{font-size:30px;line-height:1.55;margin-top:12px}
+.reserve p{margin-top:18px;color:var(--sub);line-height:2}
+.reserve .meta{margin-top:14px;font-size:14px;color:var(--note)}
+
+footer{border-top:1px solid var(--rule);padding:40px 0 44px;text-align:center;color:var(--note);font-size:13px}
+footer .logo{display:block;font-family:var(--sans);font-weight:800;color:var(--navy);font-size:18px;margin-bottom:14px}
+footer .logo i{font-family:var(--serif);font-weight:400;color:var(--gold-ink);font-size:1.2em}
+footer p+p{margin-top:6px}
+footer a{color:var(--sub)}
+footer .fine{margin-top:18px;font-size:11px}
+
+/* sign-up form */
+.form-wrap{max-width:720px;margin:48px auto 0;background:#FFFFFF;border:1px solid var(--rule);border-radius:22px;padding:36px 40px 40px}
+.form-title{font-size:24px;text-align:center;margin-top:12px}
+.form-lead{text-align:center;color:var(--note);font-size:14px;margin-top:8px}
+.hf{margin-top:24px;display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--rule);padding-top:26px}
+.hf .req{color:var(--main);white-space:nowrap}
+.hf .hf-label{display:block;font-size:14px;font-weight:700;color:var(--ink);line-height:1.6}
+.hf .hf-field{display:block}
+.hf .hf-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hf input[type=text],.hf input[type=email],.hf select,.hf textarea{display:block;width:100%;height:52px;margin-top:8px;padding:0 16px;border:1px solid var(--rule);border-radius:12px;background:#FFFDF8;font-size:16px;color:var(--ink);font-family:inherit;-webkit-appearance:none;appearance:none}
+.hf select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237A6C5E' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.hf textarea{height:auto;min-height:110px;padding:14px 16px;line-height:1.8;resize:vertical}
+.hf input:focus,.hf select:focus,.hf textarea:focus{outline:none;border-color:var(--main)}
+.hf .hf-set{border:0;margin:0;padding:0;min-width:0}
+.hf .hf-set legend{padding:0}
+.hf .hf-pills{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.hf .hf-pill{position:relative;display:inline-flex}
+.hf .hf-pill input,.hf .hf-check input,.hf .hf-date input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.hf .hf-pill span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--rule);background:#FFFDF8;font-size:14px;color:var(--ink);cursor:pointer;border-radius:999px}
+.hf .hf-pill input:checked+span{background:var(--main);border-color:var(--main);color:#FFF8EE}
+.hf .hf-pill input:focus-visible+span,.hf .hf-check input:focus-visible+.hf-box,.hf .hf-date input:focus-visible+.hf-date__in{outline:2px solid var(--main);outline-offset:2px}
+.hf .hf-check{position:relative;display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.8;color:var(--sub);cursor:pointer}
+.hf .hf-box{flex:0 0 20px;height:20px;margin-top:3px;border:1px solid var(--ink);border-radius:5px;background:#FFFDF8}
+.hf .hf-check input:checked+.hf-box{background:var(--main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='%23FFF8EE' stroke-width='2'/%3E%3C/svg%3E") center/11px no-repeat;border-color:var(--main)}
+.hf .hf-dates{margin-top:10px;display:grid;gap:10px}
+.hf .hf-date{position:relative;display:block;cursor:pointer}
+.hf .hf-date__in{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--rule);border-radius:14px;background:#FFFDF8}
+.hf .hf-date__dot{flex:0 0 20px;height:20px;border:1px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.hf .hf-date input:checked+.hf-date__in{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
+.hf .hf-date input:checked+.hf-date__in .hf-date__dot{background:var(--main);border-color:var(--main)}
+.hf .hf-date input:checked+.hf-date__in .hf-date__dot::after{content:"";width:5px;height:10px;margin-top:-3px;border:solid #FFF8EE;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.hf .hf-date input:disabled+.hf-date__in{opacity:.5;cursor:not-allowed}
+.hf .hf-date__md{font-family:var(--sans);font-weight:800;font-size:20px;color:var(--navy);line-height:1.2}
+.hf .hf-date__md small{font-size:13px}
+.hf .hf-date__time{display:block;font-size:13px;color:var(--note)}
+.hf .hf-date__left{display:block;font-size:12px;color:var(--main)}
+.hf .hf-none{margin-top:10px;padding:16px 18px;border:1px dashed var(--rule);border-radius:14px;color:var(--note);font-size:14px}
+.hf .hf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hf .hf-msg{white-space:pre-line;padding:14px 16px;font-size:14px;line-height:1.8;border-radius:12px}
+.hf .hf-msg.ok{background:#EAF0F6;color:var(--navy);border:1px solid #C5D2E0}
+.hf .hf-msg.err{background:#F6E9E2;color:var(--main-h);border:1px solid #E2C6B8}
+.hf .hf-submit{border:0;width:100%;cursor:pointer;font-size:16px;padding:20px}
+.hf .hf-submit:disabled{opacity:.6;cursor:wait}
+.hf-notes{font-size:12.5px;color:var(--note);line-height:2}
+
+@media (max-width:1100px){.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .hd-in{padding:14px 16px;gap:8px}
+  .hd-logo img{height:32px}
+  .hd-nav{display:none}
+  .hd .hd-btn{display:none}
+  .hd-menu{display:inline-flex;align-items:center;justify-content:center}
+  .sec{padding:56px 0}
+  .sec-head{margin-bottom:28px}
+  .sec-head h2,.host h2,.reserve h2{font-size:23px}
+  .hero{padding:8px 0 48px}
+  .hero .wrap{grid-template-columns:1fr;gap:26px}
+  .hero-photo{aspect-ratio:4/3;order:-1;border-radius:20px 20px 20px 72px}
+  .hero-photo img{object-position:50% 22% !important}
+  .hero .logo-type{font-size:44px}
+  .hero h1{font-size:24px;margin-top:18px}
+  .hero .lead{font-size:15px}
+  .info span{font-size:13.5px;padding:8px 14px}
+  .btn{width:100%;padding:18px 20px}
+  .cards{grid-template-columns:1fr;gap:14px}
+  .card{flex-direction:row}
+  .card .photo{flex:0 0 38%;aspect-ratio:auto}
+  .card .tx{padding:14px 16px 16px}
+  .card h3{font-size:16.5px}
+  .card p{font-size:13.5px}
+  .steps{grid-template-columns:1fr;gap:10px}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:16px 18px}
+  .step .num{font-size:36px;grid-row:span 2}
+  .step h3{margin-top:0}
+  .step p{margin-top:0}
+  .after{flex-direction:column;gap:6px;border-radius:18px;text-align:center;padding:16px 18px}
+  .band{padding:52px 0}
+  .band h2{font-size:22px}
+  .band ul{margin-top:24px;grid-template-columns:1fr;gap:10px}
+  .band li{padding:14px 16px;gap:14px;font-size:15px}
+  .band li:last-child{width:auto;justify-self:stretch}
+  .band li .no{width:34px;height:34px;font-size:12px}
+  .overview .row{grid-template-columns:1fr;gap:0;padding:12px 0}
+  .host .grid{grid-template-columns:1fr;gap:22px;justify-items:center;text-align:center}
+  .host .photo{width:60%;max-width:220px}
+  .qa .q{font-size:16px}
+  .qa .q,.qa .a{grid-template-columns:30px 1fr;gap:8px}
+  .form-wrap{margin-top:36px;padding:26px 18px 28px;border-radius:18px}
+  .hf .hf-2{grid-template-columns:1fr}
+  .hf .hf-notes br,.lead br,.reserve p br{display:none}
+}
+</style>
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2521405151686307');
+fbq('init', '1182610610906308'); // Harmony LP 1950 (Harmony広告アカウント用)
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2521405151686307&ev=PageView&noscript=1"
+/></noscript>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1182610610906308&ev=PageView&noscript=1"
+/></noscript>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <a href="index.html" class="hd-logo" aria-label="Harmony"><img decoding="async" src="assets/logo/harmony-logo.svg" alt="Harmony" width="133" height="38"></a>
+    <nav class="hd-nav">
+      <a href="index.html#events" class="hd-all">← All events</a>
+      <a href="#can">できること</a>
+      <a href="#flow">当日の流れ</a>
+      <a href="#overview">開催概要</a>
+      <a href="#host">主催</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <span class="hd-lang"><button type="button" data-set-lang="en" style="border: 0; background: transparent; color: #2A231E; padding: 0 12px; height: 36px; font: inherit; font-size: 12px; cursor: pointer;">EN</button><button type="button" data-set-lang="ja" style="border: 0; background: #2A231E; color: #FFF8EE; padding: 0 12px; height: 36px; font: inherit; font-size: 12px; cursor: pointer;">日本語</button></span>
+    <a href="#form" class="btn hd-btn">予約する</a>
+    <button type="button" class="hd-menu" aria-label="Menu" data-menu>≡</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">SUNDAY</p>
+      <p class="logo-type">Morning <i>Vibes</i></p>
+      <h1><span class="kw">好きな曲</span>と、<br><span class="kw">淹れたてのコーヒー</span>と、<br>ゆるい日曜の朝。</h1>
+      <p class="lead">鶴見のレトロ喫茶「Cafe Harmony」で、日曜の朝の90分。好きな曲をみんなのプレイリストに入れて、自分でハンドドリップコーヒーを淹れる。おしゃべりしても、本を読んでいてもいい、出入り自由の朝の会です。</p>
+      <p class="info"><span><b>SUN</b>日曜 9:00–10:30</span><span>出入り自由</span><span>1,000円（1ドリンク込み）</span></p>
+      <a href="#form" class="btn">日曜の朝を予約する</a>
+    </div>
+    <div class="photo hero-photo"><img src="assets/lp/3fe0a56bdb.jpg" alt="Cafe Harmonyでハンドドリップコーヒーを淹れる様子" style="object-position: 50% 40%;"><span class="badge">NEW EVENT</span></div>
+  </div>
+</section>
+
+<section class="sec can" id="can">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="en">What you can <i>do</i></p>
+      <h2>過ごし方は、自由。</h2>
+      <p class="sub">やることは決まっていません。気分にあわせて、好きなように。</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="photo"><img src="assets/lp/le-easy.jpg" alt="" loading="lazy" style="object-position: 50% 40%;"></div><div class="tx"><p class="ic">MUSIC</p><h3>好きな曲を流す</h3><p>スマホをつないで、みんなのプレイリストに曲を追加。店内のたくさんのスピーカーから流れます。</p></div></div>
+      <div class="card"><div class="photo"><img src="assets/lp/menu-1109.jpg" alt="" loading="lazy" style="object-position: 50% 30%;"></div><div class="tx"><p class="ic">COFFEE</p><h3>コーヒーを淹れる</h3><p>ハンドドリップで、自分の一杯を。はじめてでも、淹れ方をお教えします。</p></div></div>
+      <div class="card"><div class="photo"><img src="assets/lp/le-friends.jpg" alt="" loading="lazy" style="object-position: 50% 35%;"></div><div class="tx"><p class="ic">TALK</p><h3>話したい人と話す</h3><p>日本や世界中から来た人と、音楽やコーヒーの話から。</p></div></div>
+      <div class="card"><div class="photo"><img src="assets/lp/le-lang.jpg" alt="" loading="lazy" style="object-position: 50% 50%;"></div><div class="tx"><p class="ic">RELAX</p><h3>話さなくてもOK</h3><p>読書、日記、お絵かき、PC作業。ひとりの時間を楽しむのも大歓迎です。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="en">How it <i>works</i></p>
+      <h2>来て、選んで、くつろぐだけ。</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>受付・ドリンクを選ぶ</h3><p>参加費をお支払いいただき、ハンドドリップコーヒーか、ほかのドリンクを選びます。</p></div>
+      <div class="step"><span class="num">2</span><h3>好きな曲を追加</h3><p>みんなのプレイリストに、あなたの1曲を。</p></div>
+      <div class="step"><span class="num">3</span><h3>淹れる・話す・くつろぐ</h3><p>コーヒーを淹れても、話しても、のんびりしても。</p></div>
+      <div class="step"><span class="num">4</span><h3>好きなときに帰る</h3><p>9:00〜10:30のあいだ、出入り自由です。</p></div>
+    </div>
+    <p class="after"><span>同じ日の11:00からは言語交換もあります。続けての参加も大歓迎です。</span><a href="language-exchange.html">言語交換を見る →</a></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="en" style="text-align:center">For <i>you</i></p>
+    <h2>こんな人に、来てほしい朝です。</h2>
+    <ul>
+      <li><span class="no">01</span><span class="tx">日曜の朝を、気持ちよくはじめたい</span></li>
+      <li><span class="no">02</span><span class="tx">音楽の好きな人と、曲の話をしてみたい</span></li>
+      <li><span class="no">03</span><span class="tx">ハンドドリップコーヒーを淹れてみたい</span></li>
+      <li><span class="no">04</span><span class="tx">交流会は少し緊張するけれど、ゆるく参加してみたい</span></li>
+      <li><span class="no">05</span><span class="tx">世界中の人と、自然に知り合いたい</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec overview" id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="en">Information</p>
+      <h2>開催概要</h2>
+    </div>
+    <dl class="narrow">
+      <div class="row"><dt>日時</dt><dd>日曜 9:00–10:30<small>出入り自由。日程は下の予約フォームでご確認ください</small></dd></div>
+      <div class="row"><dt>会場</dt><dd>Cafe Harmony（横浜・鶴見）<small>JR鶴見駅から徒歩5分</small></dd></div>
+      <div class="row"><dt>参加費</dt><dd>1,000円（1ドリンク込み）<small>当日、現金またはPayPayでお支払いください（クレジットカードは使えません）</small></dd></div>
+      <div class="row"><dt>ドリンク</dt><dd>ハンドドリップコーヒー、またはほかのドリンクから1つ</dd></div>
+      <div class="row"><dt>持ち物</dt><dd>曲を流したい方は、スマートフォン</dd></div>
+      <div class="row"><dt>対象</dt><dd>どなたでも。おひとりでの参加も歓迎です<small>日本語・英語のどちらでも大丈夫です</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec host" id="host">
+  <div class="wrap grid">
+    <div class="photo"><img src="assets/lp/3fe0a56bdb.jpg" alt="主催のKosei" loading="lazy" style="object-position: 60% 25%;"></div>
+    <div>
+      <p class="en">Your <i>host</i></p>
+      <h2>一緒に、ゆったりした日曜の朝を。</h2>
+      <p class="name">Kosei</p>
+      <p class="role">Cafe Harmony オーナー／Harmony 主催</p>
+      <p class="profile">横浜・鶴見で喫茶店「Cafe Harmony」を運営し、国際交流イベントを開いています。いつもの言語交換の前に、音楽とコーヒーでのんびりできる時間をつくりたくて、この朝の会をはじめました。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec reserve" id="reserve">
+  <div class="wrap">
+    <div class="box">
+      <p class="en">Reservation</p>
+      <h2>いつもの日曜を、<br>少しだけ特別な朝に。</h2>
+      <p>好きな曲を1曲だけ考えて、ふらっと来てください。</p>
+      <p class="meta"><span class="nw">日曜 9:00–10:30</span> ｜ <span class="nw">Cafe Harmony</span> ｜ <span class="nw">1,000円（1ドリンク込み）</span></p>
+    </div>
+    <div class="form-wrap" id="form">
+      <p class="en" style="text-align:center">Entry Form</p>
+      <h3 class="form-title">予約フォーム</h3>
+      <p class="form-lead">1分ほどで終わります。送信後、確認メールが届きます。</p>
+      <form class="hf" data-form novalidate>
+        <fieldset class="hf-set"><legend class="hf-label">参加する日<span class="req">&#8288;&nbsp;*</span></legend><div class="hf-dates" data-date-options></div><div data-no-dates hidden class="hf-none">受付中の日程は、公開後にここに表示されます。</div></fieldset>
+        <fieldset class="hf-set"><legend class="hf-label">国籍<span class="req">&#8288;&nbsp;*</span></legend><div class="hf-pills"><label class="hf-pill"><input type="radio" name="nationality" value="japanese"><span>日本人</span></label><label class="hf-pill"><input type="radio" name="nationality" value="other"><span>日本人以外</span></label></div></fieldset>
+        <div class="hf-2"><label class="hf-field"><span class="hf-label">お名前（ニックネーム可）<span class="req">&#8288;&nbsp;*</span></span><input type="text" name="name" autocomplete="name" required></label><label class="hf-field"><span class="hf-label">メールアドレス<span class="req">&#8288;&nbsp;*</span></span><input type="email" name="email" autocomplete="email" inputmode="email" required></label></div>
+        <div class="hf-2"><label class="hf-field"><span class="hf-label">出身国・地域</span><input type="text" name="country" autocomplete="country-name"></label><label class="hf-field"><span class="hf-label">年代</span><select name="ageRange"><option value="">—</option><option value="18-24">18–24</option><option value="25-29">25–29</option><option value="30-39">30–39</option><option value="40-49">40–49</option><option value="50+">50+</option></select></label></div>
+        <fieldset class="hf-set"><legend class="hf-label">参加のきっかけ（複数選択可）</legend><div class="hf-pills"><label class="hf-pill"><input type="checkbox" name="reason" value="好きな音楽を流したい"><span>好きな音楽を流したい</span></label><label class="hf-pill"><input type="checkbox" name="reason" value="コーヒーを淹れてみたい"><span>コーヒーを淹れてみたい</span></label><label class="hf-pill"><input type="checkbox" name="reason" value="新しい友達をつくりたい"><span>新しい友達をつくりたい</span></label><label class="hf-pill"><input type="checkbox" name="reason" value="のんびり過ごしたい"><span>のんびり過ごしたい</span></label><label class="hf-pill"><input type="checkbox" name="reason" value="英語・日本語を話したい"><span>英語・日本語を話したい</span></label></div></fieldset>
+        <div class="hf-2"><fieldset class="hf-set"><legend class="hf-label">Harmonyは初めてですか？</legend><div class="hf-pills"><label class="hf-pill"><input type="radio" name="firstTime" value="yes"><span>はい</span></label><label class="hf-pill"><input type="radio" name="firstTime" value="no"><span>2回目以上</span></label></div></fieldset><label class="hf-field"><span class="hf-label">何で知りましたか？</span><select name="source"><option value="">—</option><option value="Instagram">Instagram</option><option value="Instagram Ad">Instagram広告</option><option value="Meetup">Meetup</option><option value="Threads">Threads</option><option value="Friend">友達の紹介</option><option value="Google">Google検索・マップ</option><option value="Other">その他</option></select></label></div>
+        <label class="hf-field"><span class="hf-label">メッセージ（任意）</span><textarea name="message" rows="4" placeholder="ご質問や、流したい曲があればどうぞ。" data-ph-en="Questions, or a song you'd like to play? Feel free to write."></textarea></label>
+        <label class="hf-check"><input type="checkbox" name="consent"><span class="hf-box"></span><span>入力した情報を、イベントの運営と連絡のためにHarmonyが使うことに同意します<span class="req">&#8288;&nbsp;*</span></span></label>
+        <div class="hf-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="hf-msg" data-form-msg role="status" aria-live="polite" hidden></div>
+        <button type="submit" class="btn hf-submit">申し込む</button>
+        <p class="hf-notes">参加費は当日、現金またはPayPayでお支払いください（クレジットカードは使えません）。<br>キャンセルは前日22時までに、確認メールへの返信でお知らせください。<br>イベント中に撮影した写真は、HarmonyのSNS（Instagramなど）に掲載することがあります。写りたくない方は、当日スタッフにお声がけください。</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="en">FAQ</p>
+      <h2>よくある質問</h2>
+    </div>
+    <div class="narrow faq">
+      <div class="qa"><p class="q"><span class="k">Q</span><span>途中から来たり、途中で帰ったりしてもいいですか？</span></p><p class="a"><span class="k">A</span><span>はい、9:00〜10:30のあいだは出入り自由です。</span></p></div>
+      <div class="qa"><p class="q"><span class="k">Q</span><span>コーヒーを淹れたことがありません。</span></p><p class="a"><span class="k">A</span><span>大丈夫です。お湯の注ぎ方から、その場でお教えします。</span></p></div>
+      <div class="qa"><p class="q"><span class="k">Q</span><span>コーヒーが苦手です。</span></p><p class="a"><span class="k">A</span><span>ほかのドリンクも選べます。</span></p></div>
+      <div class="qa"><p class="q"><span class="k">Q</span><span>人と話さなくても大丈夫ですか？</span></p><p class="a"><span class="k">A</span><span>話さなくても大丈夫です。読書やPC作業など、好きなように過ごしてください。</span></p></div>
+      <div class="qa"><p class="q"><span class="k">Q</span><span>どんな曲を流してもいいですか？</span></p><p class="a"><span class="k">A</span><span>ジャンルは自由です。みんなが心地よく過ごせる音量で流します。</span></p></div>
+      <div class="qa"><p class="q"><span class="k">Q</span><span>英語や日本語が話せなくても大丈夫ですか？</span></p><p class="a"><span class="k">A</span><span>大丈夫です。音楽やコーヒーをきっかけに、気軽に過ごしてください。</span></p></div>
+      <div class="qa"><p class="q"><span class="k">Q</span><span>キャンセルはできますか？</span></p><p class="a"><span class="k">A</span><span>前日22時までに、確認メールへの返信でお知らせください。</span></p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Sunday Morning <i>Vibes</i></span>
+    <p>主催：<a href="index.html">Harmony</a>｜お問い合わせ：<a href="https://www.instagram.com/harmony_community_/" target="_blank" rel="noopener" class="nw">Instagram @harmony_community_</a></p>
+    <p><a href="index.html">Harmonyのほかのイベントを見る</a></p>
+    <p>© 2026 Harmony</p>
+    <p class="fine">広告の効果を測るため、このサイトではMeta（Facebook・Instagram）&#8288;の計測ツールを使っています。</p>
+  </div>
+</footer>
+
+<div class="site-menu" id="site-menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="site-menu__panel">
+    <div class="site-menu__top"><a href="index.html" class="site-menu__logo"><img src="assets/logo/harmony-logo.svg" alt="Harmony" width="155" height="44" style="display:block;height:44px;width:auto"></a><button type="button" class="site-menu__close" data-menu-close aria-label="Close">×</button></div>
+    <ul><li><a href="index.html#events"><span class="m-en">Upcoming Events</span><span class="m-ja">開催予定のイベント</span></a></li><li><a href="language-exchange.html"><span class="m-en">Language Exchange</span><span class="m-ja">言語交換</span></a></li><li><a href="board-games.html"><span class="m-en">Board Games</span><span class="m-ja">ボードゲーム</span></a></li><li><a href="sake.html"><span class="m-en">Sake Tasting</span><span class="m-ja">日本酒テイスティング</span></a></li><li><a href="matcha.html"><span class="m-en">Matcha &amp; Calligraphy</span><span class="m-ja">抹茶・和菓子・書道</span></a></li><li data-yoga-hidden style="display:none"><a href="yoga.html"><span class="m-en">Morning Yoga &amp; Matcha</span><span class="m-ja">朝ヨガと抹茶の会</span></a></li><li><a href="morning-vibes.html" aria-current="page"><span class="m-en">Sunday Morning Vibes</span><span class="m-ja">サンデー・モーニング・バイブス</span></a></li><li><a href="index.html#about"><span class="m-en">About HARMONY</span><span class="m-ja">HARMONYについて</span></a></li><li><a href="index.html#faq"><span class="m-en">FAQ</span><span class="m-ja">よくある質問</span></a></li></ul>
+    <div class="site-menu__foot"><span class="site-menu__lang"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="ja">日本語</button></span><a href="https://www.instagram.com/harmony_community_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.meetup.com/yokohama-meetup-group-harmony/" target="_blank" rel="noopener">Meetup</a></div>
+  </div>
+</div>
+<script>window.HARMONY_PAGE={"slug": "morning-vibes", "type": "morning"};</script>
+<script>window.HARMONY_I18N={"できること": "What you can do", "当日の流れ": "How it works", "開催概要": "Details", "主催": "Host", "よくある質問": "FAQ", "予約する": "Book", "好きな曲": "Your favorite songs", "と、": ",", "淹れたてのコーヒー": "fresh hand-drip coffee", "ゆるい日曜の朝。": "and a slow Sunday morning.", "鶴見のレトロ喫茶「Cafe Harmony」で、日曜の朝の90分。好きな曲をみんなのプレイリストに入れて、自分でハンドドリップコーヒーを淹れる。おしゃべりしても、本を読んでいてもいい、出入り自由の朝の会です。": "90 minutes on a Sunday morning at Cafe Harmony, a retro café in Tsurumi. Add your favorite song to the shared playlist and brew your own hand-drip coffee. Chat with new friends or just read a book — come and go as you like.", "日曜 9:00–10:30": "Sundays 9:00–10:30", "出入り自由": "Come & go freely", "1,000円（1ドリンク込み）": "¥1,000 incl. one drink", "日曜の朝を予約する": "Book your Sunday morning", "過ごし方は、自由。": "Spend it your way.", "やることは決まっていません。気分にあわせて、好きなように。": "There's no program. Do whatever suits your mood.", "好きな曲を流す": "Play your music", "スマホをつないで、みんなのプレイリストに曲を追加。店内のたくさんのスピーカーから流れます。": "Connect your phone and add songs to the shared playlist. They play through the café's many speakers.", "コーヒーを淹れる": "Brew your coffee", "ハンドドリップで、自分の一杯を。はじめてでも、淹れ方をお教えします。": "Make your own cup by hand drip. First time? We'll show you how.", "話したい人と話す": "Talk if you want", "日本や世界中から来た人と、音楽やコーヒーの話から。": "Meet people from Japan and around the world — start with music or coffee.", "話さなくてもOK": "Or don't", "読書、日記、お絵かき、PC作業。ひとりの時間を楽しむのも大歓迎です。": "Read, journal, draw or work on your laptop. Enjoying time alone is welcome too.", "来て、選んで、くつろぐだけ。": "Come in, pick a song, relax.", "受付・ドリンクを選ぶ": "Check in & pick a drink", "参加費をお支払いいただき、ハンドドリップコーヒーか、ほかのドリンクを選びます。": "Pay the fee and choose hand-drip coffee or another drink.", "好きな曲を追加": "Add a song you love", "みんなのプレイリストに、あなたの1曲を。": "Put your song on the shared playlist.", "淹れる・話す・くつろぐ": "Brew, chat, relax", "コーヒーを淹れても、話しても、のんびりしても。": "Brew, talk or just take it easy.", "好きなときに帰る": "Leave anytime", "9:00〜10:30のあいだ、出入り自由です。": "Come and go anytime between 9:00 and 10:30.", "同じ日の11:00からは言語交換もあります。続けての参加も大歓迎です。": "Language Exchange starts at 11:00 the same day — you're welcome to stay for both.", "言語交換を見る →": "See Language Exchange →", "こんな人に、来てほしい朝です。": "A morning for people who…", "日曜の朝を、気持ちよくはじめたい": "want to start Sunday on a good note", "音楽の好きな人と、曲の話をしてみたい": "want to talk music with other music lovers", "ハンドドリップコーヒーを淹れてみたい": "want to try brewing hand-drip coffee", "交流会は少し緊張するけれど、ゆるく参加してみたい": "find meetups a bit nerve-racking but want to join in a relaxed way", "世界中の人と、自然に知り合いたい": "want to meet people from around the world, naturally", "出入り自由。日程は下の予約フォームでご確認ください": "Come and go freely. See the booking form below for dates", "日時": "Date", "JR鶴見駅から徒歩5分": "5 min walk from JR Tsurumi Station", "会場": "Venue", "Cafe Harmony（横浜・鶴見）": "Cafe Harmony (Tsurumi, Yokohama)", "当日、現金またはPayPayでお支払いください（クレジットカードは使えません）": "Pay on the day in cash or PayPay (no credit cards)", "参加費": "Fee", "ドリンク": "Drink", "ハンドドリップコーヒー、またはほかのドリンクから1つ": "Hand-drip coffee or another drink of your choice", "持ち物": "What to bring", "曲を流したい方は、スマートフォン": "Your phone, if you'd like to play a song", "日本語・英語のどちらでも大丈夫です": "Japanese or English, either is fine", "対象": "Who it's for", "どなたでも。おひとりでの参加も歓迎です": "Everyone. Coming on your own is welcome", "一緒に、ゆったりした日曜の朝を。": "Let's spend a slow Sunday morning together.", "Cafe Harmony オーナー／Harmony 主催": "Owner of Cafe Harmony / Harmony organizer", "横浜・鶴見で喫茶店「Cafe Harmony」を運営し、国際交流イベントを開いています。いつもの言語交換の前に、音楽とコーヒーでのんびりできる時間をつくりたくて、この朝の会をはじめました。": "I run Cafe Harmony, a café in Tsurumi, Yokohama, and host international exchange events there. I started this morning gathering to create a relaxed time with music and coffee before our usual language exchange.", "いつもの日曜を、": "Make an ordinary Sunday", "少しだけ特別な朝に。": "a little special.", "好きな曲を1曲だけ考えて、ふらっと来てください。": "Just think of one song you love and drop by.", "予約フォーム": "Booking Form", "1分ほどで終わります。送信後、確認メールが届きます。": "Takes about a minute. You'll get a confirmation email after sending.", "参加する日": "Date", "受付中の日程は、公開後にここに表示されます。": "Open dates will appear here once they're published.", "国籍": "Nationality", "日本人": "Japanese", "日本人以外": "Not Japanese", "お名前（ニックネーム可）": "Name (nickname is fine)", "メールアドレス": "Email", "出身国・地域": "Country / region", "年代": "Age", "参加のきっかけ（複数選択可）": "Why are you joining? (choose any)", "好きな音楽を流したい": "I want to play my music", "コーヒーを淹れてみたい": "I want to brew coffee", "新しい友達をつくりたい": "I want to make new friends", "のんびり過ごしたい": "I want to relax", "英語・日本語を話したい": "I want to speak English / Japanese", "Harmonyは初めてですか？": "Is this your first time at Harmony?", "はい": "Yes", "2回目以上": "I've been before", "何で知りましたか？": "How did you hear about us?", "Instagram広告": "Instagram ad", "友達の紹介": "A friend", "Google検索・マップ": "Google search / Maps", "その他": "Other", "メッセージ（任意）": "Message (optional)", "入力した情報を、イベントの運営と連絡のためにHarmonyが使うことに同意します": "I agree that Harmony may use this information to run the event and contact me", "申し込む": "Sign up", "参加費は当日、現金またはPayPayでお支払いください（クレジットカードは使えません）。": "Please pay on the day in cash or PayPay (no credit cards). ", "キャンセルは前日22時までに、確認メールへの返信でお知らせください。": "To cancel, please reply to the confirmation email by 22:00 the day before. ", "イベント中に撮影した写真は、HarmonyのSNS（Instagramなど）に掲載することがあります。写りたくない方は、当日スタッフにお声がけください。": "Photos taken during the event may be posted on Harmony's social media (such as Instagram). If you'd rather not appear, just tell a staff member on the day.", "途中から来たり、途中で帰ったりしてもいいですか？": "Can I arrive late or leave early?", "はい、9:00〜10:30のあいだは出入り自由です。": "Yes, you can come and go anytime between 9:00 and 10:30.", "コーヒーを淹れたことがありません。": "I've never brewed coffee.", "大丈夫です。お湯の注ぎ方から、その場でお教えします。": "No problem. We'll show you how, from pouring the water onward.", "コーヒーが苦手です。": "I don't drink coffee.", "ほかのドリンクも選べます。": "You can choose another drink.", "人と話さなくても大丈夫ですか？": "Do I have to talk to people?", "話さなくても大丈夫です。読書やPC作業など、好きなように過ごしてください。": "Not at all. Read, work on your laptop, or spend the time however you like.", "どんな曲を流してもいいですか？": "Can I play any kind of music?", "ジャンルは自由です。みんなが心地よく過ごせる音量で流します。": "Any genre is fine. We keep the volume comfortable for everyone.", "英語や日本語が話せなくても大丈夫ですか？": "What if I don't speak English or Japanese?", "大丈夫です。音楽やコーヒーをきっかけに、気軽に過ごしてください。": "That's fine. Music and coffee make it easy to enjoy the time.", "キャンセルはできますか？": "Can I cancel?", "前日22時までに、確認メールへの返信でお知らせください。": "Yes — please reply to the confirmation email by 22:00 the day before.", "主催：": "Hosted by ", "｜お問い合わせ：": " | Contact: ", "Harmonyのほかのイベントを見る": "See Harmony's other events", "広告の効果を測るため、このサイトではMeta（Facebook・Instagram）⁠の計測ツールを使っています。": "This site uses Meta (Facebook / Instagram) measurement tools to measure ad performance.", "開催予定のイベント": "Upcoming Events", "言語交換": "Language Exchange", "ボードゲーム": "Board Games", "日本酒テイスティング": "Sake Tasting", "抹茶・和菓子・書道": "Matcha, Sweets & Calligraphy", "サンデー・モーニング・バイブス": "Sunday Morning Vibes", "HARMONYについて": "About Harmony", "__title": "Sunday Morning Vibes | Music & Hand-Drip Coffee | Harmony Yokohama"};</script>
+<script src="assets/lp/site.js?v=mv1230" defer></script>
+</body>
+</html>

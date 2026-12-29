@@ -34,7 +34,8 @@
     { id: 'event_317896876@meetup.com', type: 'sake', start: '2027-01-10T09:00:00.000Z', end: '2027-01-10T11:30:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317896876/', capacity: 15, spotsLeft: null, full: false },
     { id: 'event_317945055@meetup.com', type: 'language', start: '2027-01-17T02:00:00.000Z', end: '2027-01-17T04:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,000円（1ドリンク込み）', feeEn: '1,000 yen (including one drink)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317945055/', capacity: 5, spotsLeft: null, full: false },
     { id: 'event_317945057@meetup.com', type: 'boardgame', start: '2027-01-17T05:30:00.000Z', end: '2027-01-17T08:00:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,000円（1ドリンク込み）', feeEn: '1,000 yen (including one drink)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317945057/', capacity: 5, spotsLeft: null, full: false },
-    { id: 'event_317975940@meetup.com', type: 'matcha', start: '2027-01-30T05:30:00.000Z', end: '2027-01-30T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317975940/', capacity: 18, spotsLeft: null, full: false }
+    { id: 'event_317975940@meetup.com', type: 'matcha', start: '2027-01-30T05:30:00.000Z', end: '2027-01-30T07:30:00.000Z', venue: '神奈川近代文学館 和室（横浜・山手）', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/events/317975940/', capacity: 18, spotsLeft: null, full: false },
+    { id: 'manual-morning-0110', type: 'morning', start: '2027-01-10T00:00:00.000Z', end: '2027-01-10T01:30:00.000Z', venue: 'Cafe Harmony（横浜・鶴見）', feeJa: '1,000円（1ドリンク込み）', feeEn: '1,000 yen (including one drink)', meetupUrl: 'https://www.meetup.com/yokohama-meetup-group-harmony/', capacity: null, spotsLeft: null, full: false }
   ];
 
   var FEE_CHANGE = Date.parse('2026-12-19T15:00:00Z'); // 2026-12-20 00:00 JST
@@ -60,7 +61,10 @@
       photos: [['assets/lp/matcha-2493.jpg', '48% 50%']], alt: 'A bowl of freshly whisked matcha held over tatami' },
     yoga: { page: 'yoga.html', ja: '朝ヨガと抹茶の会', en: 'Morning Yoga & Matcha',
       priceJa: '3,000円（抹茶付き）', priceEn: '¥3,000 · matcha included',
-      photos: [['assets/lp/mt-room.jpg', '50% 60%']], alt: 'The tatami room at the Kanagawa Museum of Modern Literature' }
+      photos: [['assets/lp/mt-room.jpg', '50% 60%']], alt: 'The tatami room at the Kanagawa Museum of Modern Literature' },
+    morning: { page: 'morning-vibes.html', ja: 'Sunday Morning Vibes', en: 'Sunday Morning Vibes',
+      priceJa: '1,000円（1ドリンク込み）', priceEn: '¥1,000 · one drink included',
+      photos: [['assets/lp/3fe0a56bdb.jpg', '50% 40%']], alt: 'Hand-drip coffee being brewed at Cafe Harmony' }
   };
 
   var MSG = {
@@ -134,7 +138,8 @@
 
   /* --------------------------------------------------------------- events */
   function fixType(e) {
-    if (e.type === 'yoga' || /yoga|ヨガ/i.test(e.title || '')) e.type = 'yoga';
+    if (e.type === 'morning' || /morning\s*vibes/i.test(e.title || '')) e.type = 'morning';
+    else if (e.type === 'yoga' || /yoga|ヨガ/i.test(e.title || '')) e.type = 'yoga';
     else if (/board\s*games?|ボードゲーム/i.test(e.title || '')) e.type = 'boardgame';
     else if (/matcha|抹茶/i.test(e.title || '')) e.type = 'matcha';
     else if (/sake|日本酒/i.test(e.title || '') && e.type === 'language') e.type = 'sake';
@@ -147,6 +152,10 @@
   function prepare(list) {
     return (list || []).map(function (e) { var c = {}; for (var k in e) c[k] = e[k]; return fixType(c); })
       .filter(function (e) { return TYPES[e.type] && inWindow(e); })
+      .filter(function (e, i, all) { // a manual row and its Meetup row for the same slot: keep the Meetup one
+        if (!/^manual-/.test(e.id || '')) return true;
+        return !all.some(function (o) { return o !== e && !/^manual-/.test(o.id || '') && o.type === e.type && new Date(o.start).getTime() === new Date(e.start).getTime(); });
+      })
       .sort(function (a, b) { return new Date(a.start) - new Date(b.start); });
   }
   function ofType(t) { return events.filter(function (e) { return e.type === t; }); }
@@ -529,7 +538,7 @@
         /* Meta Pixel: one Lead per successful sign-up (value = typical price per person, JPY) */
         try {
           if (window.fbq) {
-            var PRICE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000, yoga: 3000 };
+            var PRICE = { language: 1000, boardgame: 1000, karaoke: 1500, sake: 4000, matcha: 4000, run: 1000, yoga: 3000, morning: 1000 };
             good.forEach(function (r) {
               var e = events.filter(function (x) { return x.id === r.id; })[0] || {};
               window.fbq('track', 'Lead', { content_name: e.title || r.id, content_category: e.type || '', value: PRICE[e.type] || 1000, currency: 'JPY' });
@@ -557,7 +566,7 @@
   /* -------------------------------------------------------------- misc UI */
 
   /* --------------------------------------------- sign-up bar (fixed at the bottom, PC and phone) */
-  var BAR_COLOR = { language: '#C8432A', boardgame: '#5B3A6E', sake: '#1E3A5F', matcha: '#5F7F45', yoga: '#9A5638', index: '#C8432A' };
+  var BAR_COLOR = { language: '#C8432A', boardgame: '#5B3A6E', sake: '#1E3A5F', matcha: '#5F7F45', yoga: '#9A5638', morning: '#8A5A34', index: '#C8432A' };
   var BAR_TEXT = {};
   function renderBar() {
     var key = PAGE.slug === 'index' ? 'index' : PAGE.type;
